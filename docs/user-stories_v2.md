@@ -1,7 +1,7 @@
 # US-01: Preračun števila porcij
 
 **ID:** US-01  
-**Odgovorni član:** Nejc
+**Odgovorni član:** Nejc  
 **Ocenjena zahtevnost naloge:** 3/5
 
 ## Uporabniška zgodba
@@ -65,6 +65,6 @@ Kot uporabnik želim spreminjati število porcij pri izbranem receptu, da se kol
 
 ### Povezani GitHub Issue
 
-- [Issue #7: Preračun števila porcij](https://github.com)
+- [Issue #7: Preračun števila porcij](https://github.com/Lanci105/aplikacija-recepti/issues/7)
 
 ---

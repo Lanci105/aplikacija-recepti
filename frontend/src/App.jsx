@@ -193,6 +193,7 @@ function App() {
   const vnosSlike = useRef(null);
   const kategorijeRef = useRef(null);
   const [iskanje, setIskanje] = useState("");
+  const [oznaceneSestavine, setOznaceneSestavine] = useState({});
 
   //po uspešnem shranjevanju pripravi prazen obrazec za naslednji recept.
   function ponastaviObrazec() {
@@ -257,6 +258,7 @@ function App() {
           Math.max(1, Number(odprtiRecept.stPorcij) || 2)
       );
       setEnoteSestavin("metrične");
+      setOznaceneSestavine({});
     }
   }, [odprtiRecept?.id]);
 
@@ -683,20 +685,30 @@ function App() {
               </div>
             </div>
             <ul className="sestavine-kartice">
-              {razdeliSestavine(odprtiRecept.sestavine).map(
-                  (sestavina, index) => (
-
-                      <li key={`sestavina-${index}`}>
-                        {preracunajSestavino(
-                            sestavina,
-                            izbranePorcije /
-                            Math.max(1, Number(odprtiRecept.stPorcij) || 2),
-                            enoteSestavin
-                        )}
-                      </li>
-
-                  )
-              )}
+              {razdeliSestavine(odprtiRecept.sestavine).map((sestavina, index) => (
+                  <li key={`sestavina-${index}`} className="sestavina-vrstica">
+                    <label className="sestavina-label">
+                      <input
+                          type="checkbox"
+                          checked={!!oznaceneSestavine[index]}
+                          onChange={(event) =>
+                              setOznaceneSestavine((prejsnje) => ({
+                                ...prejsnje,
+                                [index]: event.target.checked
+                              }))
+                          }
+                      />
+                      <span className={oznaceneSestavine[index] ? "sestavina-opravljena" : ""}>
+                         {preracunajSestavino(
+                             sestavina,
+                             izbranePorcije /
+                             Math.max(1, Number(odprtiRecept.stPorcij) || 2),
+                             enoteSestavin
+                         )}
+                      </span>
+                    </label>
+                  </li>
+              ))}
             </ul>
             <p className="porcije-opomba">
               Količine se prilagodijo porcijam. Preklop pretvarja prepoznane merske enote; druge sestavine ostanejo nespremenjene.

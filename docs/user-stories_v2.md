@@ -126,13 +126,6 @@ Kot uporabnica, ki si ogleduje recept, želim preklopiti med metričnimi in amer
 - Če količina ali merska enota ni prepoznana, se sestavina prikaže nespremenjena.
 - Stikalo je dostopno tudi s tipkovnico in sporoča svoje stanje bralnikom zaslona.
 
-## GitHub – nalogi
-
-| ID | Naziv naloge | Opis | Odgovorni |
-|---|---|---|---|
-| TASK-03 | Stikalo merskih enot | Dodati preklopno stikalo »Metrične / Ameriške« ob izbirniku porcij. | Lana Horvat |
-| TASK-04 | Pretvarjanje količin | Pretvarjati podprte enote v obe smeri, upoštevati izbrane porcije in ohraniti neprepoznane zapise. | Lana Horvat |
-
 ## Povezani GitHub Issue
 
 - [Issue #8: Preklop med enotami](https://github.com/Lanci105/aplikacija-recepti/issues/8)

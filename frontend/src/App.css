@@ -599,3 +599,81 @@ button:hover { transform: translateY(-1px); }
   .komentar-meta { align-items: flex-start; flex-direction: column; gap: 6px; }
   .komentar-obrazec .glavni-gumb { width: 100%; }
 }
+/* Preračunavanje porcij */
+
+.porcije-glava {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.porcije-glava h3 {
+  margin: 0;
+}
+
+.porcije-izbirnik {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #526457;
+  font-size: 0.9rem;
+}
+
+.porcije-gumbi {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.porcije-gumbi strong {
+  min-width: 22px;
+  text-align: center;
+  color: #2c4733;
+  font-size: 1.05rem;
+}
+
+.porcije-gumb {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid #dce6d9;
+  border-radius: 50%;
+  background: #f5f8f3;
+  color: #426b4c;
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.porcije-gumb:hover:not(:disabled) {
+  background: #e8efe5;
+}
+
+.porcije-gumb:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.porcije-opomba {
+  margin-top: 12px;
+  color: #829084;
+  font-size: 0.8rem;
+}
+
+@media (max-width: 520px) {
+  .porcije-glava {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .porcije-izbirnik {
+    width: 100%;
+    justify-content: space-between;
+  }
+}

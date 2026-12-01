@@ -28,6 +28,22 @@ function razdeliSestavine(besedilo = "") {
   const sestavine = besedilo.split(locilo).map((sestavina) => sestavina.trim()).filter(Boolean);
   return sestavine.length ? sestavine : [""];
 }
+// Preračun količine sestavine glede na število porcij.
+function preracunajSestavino(sestavina, faktor) {
+  const ujemanje = sestavina.match(
+      /^(\s*)(\d+(?:[.,]\d+)?)(\s*)(.*)$/
+  );
+  // Če sestavina nima številčne količine, jo pustimo nespremenjeno.
+  if (!ujemanje) {
+    return sestavina;
+  }
+  const [, presledek, kolicinaBesedilo, presledekZaKolicino, ostalo] = ujemanje;
+
+  const kolicina = Number(kolicinaBesedilo.replace(",", "."));
+  const novaKolicina = Number((kolicina * faktor).toFixed(2));
+
+  return `${presledek}${String(novaKolicina).replace(".", ",")}${presledekZaKolicino}${ostalo}`;
+}
 
 //vsak korak priprave v svoj element seznama.
 function razdeliKorake(besedilo = "") {
@@ -111,6 +127,7 @@ function App() {
   const [koraki, setKoraki] = useState([""]);
   const [urejanjeId, setUrejanjeId] = useState(null);
   const [odprtiRecept, setOdprtiRecept] = useState(null);
+  const [izbranePorcije, setIzbranePorcije] = useState(2);
   const [aktivnaStran, setAktivnaStran] = useState("domov");
   const [meniMobilniOdprt, setMeniMobilniOdprt] = useState(false);
   const [uporabnik, setUporabnik] = useState(null);
@@ -184,6 +201,14 @@ function App() {
       .then((seznam) => { if (!preklicano) setKomentarji(seznam); })
       .catch(() => { if (!preklicano) setNapaka("Komentarjev ni bilo mogoče naložiti."); });
     return () => { preklicano = true; };
+  }, [odprtiRecept?.id]);
+  // Ob odprtju recepta nastavimo prvotno število porcij.
+  useEffect(() => {
+    if (odprtiRecept) {
+      setIzbranePorcije(
+          Math.max(1, Number(odprtiRecept.stPorcij) || 2)
+      );
+    }
   }, [odprtiRecept?.id]);
 
   function odpriDodajanjeRecepta() {
@@ -556,16 +581,63 @@ function App() {
               <p className="oznaka">RECEPT</p>
               <h2>{odprtiRecept.ime}</h2>
               <p className="opis-podrobnosti">{odprtiRecept.opis || "Kratek opis ni dodan."}</p>
-              <p className="meta-podrobnosti">{odprtiRecept.casPriprave} min · {odprtiRecept.stPorcij || "—"} porcij · {normalizirajZahtevnost(odprtiRecept.zahtevnost || "Zahtevnost ni določena")}</p>
-              {komentarji.length > 0 && <p className="povprecna-ocena">★ { (komentarji.reduce((vsota, komentar) => vsota + komentar.ocena, 0) / komentarji.length).toFixed(1) } / 5 <span>({komentarji.length} {komentarji.length === 1 ? "ocena" : "ocen"})</span></p>}
+              <p className="meta-podrobnosti">{odprtiRecept.casPriprave} min · {izbranePorcije} porcij · {normalizirajZahtevnost(odprtiRecept.zahtevnost || "Zahtevnost ni določena")}</p>              {komentarji.length > 0 && <p className="povprecna-ocena">★ { (komentarji.reduce((vsota, komentar) => vsota + komentar.ocena, 0) / komentarji.length).toFixed(1) } / 5 <span>({komentarji.length} {komentarji.length === 1 ? "ocena" : "ocen"})</span></p>}
               <p className="oznaki">{[odprtiRecept.kategorije, odprtiRecept.vrstaObroka].filter(Boolean).join(" · ")}</p>
             </div>
           </div>
           <div className="razdelek-podrobnosti">
-            <h3>Sestavine</h3>
+            <div className="porcije-glava">
+              <h3>Sestavine</h3>
+              <div className="porcije-izbirnik">
+                <span>Število porcij</span>
+                <div className="porcije-gumbi">
+                  <button
+                      type="button"
+                      className="porcije-gumb"
+                      onClick={() =>
+                          setIzbranePorcije((trenutne) =>
+                              Math.max(1, trenutne - 1)
+                          )
+                      }
+                      disabled={izbranePorcije <= 1}
+                  >
+                    −
+                  </button>
+                  <strong>{izbranePorcije}</strong>
+                  <button
+                      type="button"
+                      className="porcije-gumb"
+                      onClick={() =>
+                          setIzbranePorcije((trenutne) =>
+                              Math.min(99, trenutne + 1)
+                          )
+                      }
+                      disabled={izbranePorcije >= 99}
+                  >
+                    +
+                  </button>
+                </div>
+              </div>
+            </div>
             <ul className="sestavine-kartice">
-              {razdeliSestavine(odprtiRecept.sestavine).map((sestavina, index) => <li key={`sestavina-${index}`}>{sestavina}</li>)}
+              {razdeliSestavine(odprtiRecept.sestavine).map(
+                  (sestavina, index) => (
+
+                      <li key={`sestavina-${index}`}>
+                        {preracunajSestavino(
+                            sestavina,
+                            izbranePorcije /
+                            Math.max(1, Number(odprtiRecept.stPorcij) || 2)
+                        )}
+                      </li>
+
+                  )
+              )}
             </ul>
+            <p className="porcije-opomba">
+              Količine sestavin se samodejno prilagodijo izbranemu
+              številu porcij.
+            </p>
           </div>
           <div className="razdelek-podrobnosti">
             <h3>Postopek priprave</h3>

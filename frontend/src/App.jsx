@@ -82,8 +82,7 @@ function preracunajSestavino(sestavina, faktor, ciljneEnote) {
     else if (enota.vrsta === "lb") { novaKolicina = kolicina * 453.592; novaEnota = "g"; }
     else if (enota.vrsta === "fl-oz") { novaKolicina = kolicina * 29.5735; novaEnota = "ml"; }
     else if (enota.vrsta === "cup") { novaKolicina = kolicina * 236.588; novaEnota = "ml"; }
-    else if (enota.vrsta === "tbsp") { novaKolicina = kolicina * 14.7868; novaEnota = "ml"; }
-    else if (enota.vrsta === "tsp") { novaKolicina = kolicina * 4.92892; novaEnota = "ml"; }
+    // Jedilne in čajne žlice ostanejo zapisane kot žlice; pri sestavinah, kot so začimbe, je to uporabnejše od prikaza v ml.
   }
 
   if (!novaEnota) {

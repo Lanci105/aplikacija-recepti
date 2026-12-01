@@ -28,21 +28,68 @@ function razdeliSestavine(besedilo = "") {
   const sestavine = besedilo.split(locilo).map((sestavina) => sestavina.trim()).filter(Boolean);
   return sestavine.length ? sestavine : [""];
 }
-// Preračun količine sestavine glede na število porcij.
-function preracunajSestavino(sestavina, faktor) {
-  const ujemanje = sestavina.match(
-      /^(\s*)(\d+(?:[.,]\d+)?)(\s*)(.*)$/
-  );
-  // Če sestavina nima številčne količine, jo pustimo nespremenjeno.
-  if (!ujemanje) {
-    return sestavina;
+// Prepozna najpogostejše metrične in ameriške merske enote v sestavinah.
+function prepoznajEnoto(besedilo) {
+  const moznosti = [
+    ["fl-oz", /^(?:fl\.?\s*oz\.?|fluid\s+ounces?)(?=\s|$)/i],
+    ["ml", /^(?:ml|millilit(?:er|re)s?|mililit(?:er|ra|rov))(?=\s|$)/i],
+    ["l", /^(?:l|liter(?:a|ov)?|litra|litrov|liters?|litres?)(?=\s|$)/i],
+    ["kg", /^(?:kg|kilograms?|kilogram(?:a|ov)?)(?=\s|$)/i],
+    ["g", /^(?:g|gr|grams?|gram(?:a|ov)?)(?=\s|$)/i],
+    ["lb", /^(?:lb|lbs|pounds?)(?=\s|$)/i],
+    ["oz", /^(?:oz\.?|ounces?)(?=\s|$)/i],
+    ["cup", /^(?:cups?|c|skodelic(?:a|e|i|o|ami|ah|am)?)(?=\s|$)/i],
+    ["tbsp", /^(?:tbsps?|tablespoons?|jediln(?:a|e|i|o)\s+žlic(?:a|e|i|o)?|žlic(?:a|e|i|o))(?=\s|$)/i],
+    ["tsp", /^(?:tsps?|teaspoons?|čajn(?:a|e|i|o)\s+žličk(?:a|e|i|o)?|žličk(?:a|e|i|o))(?=\s|$)/i],
+  ];
+  for (const [vrsta, vzorec] of moznosti) {
+    const ujemanje = besedilo.match(vzorec);
+    if (ujemanje) return { vrsta, dolzina: ujemanje[0].length };
   }
+  return null;
+}
+
+function oblikujKolicino(kolicina) {
+  return Number(kolicina.toFixed(2)).toLocaleString("sl-SI", { maximumFractionDigits: 2 });
+}
+
+// Preračuna količino porcijam in po potrebi pretvori mersko enoto samo za prikaz.
+function preracunajSestavino(sestavina, faktor, ciljneEnote) {
+  const ujemanje = sestavina.match(/^(\s*)(\d+(?:[.,]\d+)?)(\s*)(.*)$/);
+  if (!ujemanje) return sestavina;
+
   const [, presledek, kolicinaBesedilo, presledekZaKolicino, ostalo] = ujemanje;
+  const kolicina = Number(kolicinaBesedilo.replace(",", ".")) * faktor;
+  const enota = prepoznajEnoto(ostalo);
+  if (!enota) {
+    return `${presledek}${oblikujKolicino(kolicina)}${presledekZaKolicino}${ostalo}`;
+  }
 
-  const kolicina = Number(kolicinaBesedilo.replace(",", "."));
-  const novaKolicina = Number((kolicina * faktor).toFixed(2));
+  const opisSestavine = ostalo.slice(enota.dolzina).trim();
+  let novaKolicina = kolicina;
+  let novaEnota = null;
 
-  return `${presledek}${String(novaKolicina).replace(".", ",")}${presledekZaKolicino}${ostalo}`;
+  if (ciljneEnote === "ameriške") {
+    if (enota.vrsta === "g") { novaKolicina = kolicina / 28.3495; novaEnota = "oz"; }
+    else if (enota.vrsta === "kg") { novaKolicina = kolicina * 2.20462; novaEnota = "lb"; }
+    else if (enota.vrsta === "ml") {
+      if (kolicina >= 60) { novaKolicina = kolicina / 236.588; novaEnota = "skodelice"; }
+      else if (kolicina >= 15) { novaKolicina = kolicina / 14.7868; novaEnota = "jedilne žlice"; }
+      else { novaKolicina = kolicina / 4.92892; novaEnota = "čajne žličke"; }
+    } else if (enota.vrsta === "l") { novaKolicina = kolicina * 4.22675; novaEnota = "skodelice"; }
+  } else {
+    if (enota.vrsta === "oz") { novaKolicina = kolicina * 28.3495; novaEnota = "g"; }
+    else if (enota.vrsta === "lb") { novaKolicina = kolicina * 453.592; novaEnota = "g"; }
+    else if (enota.vrsta === "fl-oz") { novaKolicina = kolicina * 29.5735; novaEnota = "ml"; }
+    else if (enota.vrsta === "cup") { novaKolicina = kolicina * 236.588; novaEnota = "ml"; }
+    else if (enota.vrsta === "tbsp") { novaKolicina = kolicina * 14.7868; novaEnota = "ml"; }
+    else if (enota.vrsta === "tsp") { novaKolicina = kolicina * 4.92892; novaEnota = "ml"; }
+  }
+
+  if (!novaEnota) {
+    return `${presledek}${oblikujKolicino(kolicina)}${presledekZaKolicino}${ostalo}`;
+  }
+  return `${presledek}${oblikujKolicino(novaKolicina)} ${novaEnota}${opisSestavine ? ` ${opisSestavine}` : ""}`;
 }
 
 //vsak korak priprave v svoj element seznama.
@@ -128,6 +175,7 @@ function App() {
   const [urejanjeId, setUrejanjeId] = useState(null);
   const [odprtiRecept, setOdprtiRecept] = useState(null);
   const [izbranePorcije, setIzbranePorcije] = useState(2);
+  const [enoteSestavin, setEnoteSestavin] = useState("metrične");
   const [aktivnaStran, setAktivnaStran] = useState("domov");
   const [meniMobilniOdprt, setMeniMobilniOdprt] = useState(false);
   const [uporabnik, setUporabnik] = useState(null);
@@ -208,6 +256,7 @@ function App() {
       setIzbranePorcije(
           Math.max(1, Number(odprtiRecept.stPorcij) || 2)
       );
+      setEnoteSestavin("metrične");
     }
   }, [odprtiRecept?.id]);
 
@@ -617,6 +666,20 @@ function App() {
                     +
                   </button>
                 </div>
+                <div className="enote-izbirnik">
+                  <span>Metrične</span>
+                  <button
+                    className={`enote-stikalo ${enoteSestavin === "ameriške" ? "ameriške" : ""}`}
+                    type="button"
+                    role="switch"
+                    aria-checked={enoteSestavin === "ameriške"}
+                    aria-label="Ameriške merske enote"
+                    onClick={() => setEnoteSestavin((trenutne) => trenutne === "metrične" ? "ameriške" : "metrične")}
+                  >
+                    <span />
+                  </button>
+                  <span>Ameriške</span>
+                </div>
               </div>
             </div>
             <ul className="sestavine-kartice">
@@ -627,7 +690,8 @@ function App() {
                         {preracunajSestavino(
                             sestavina,
                             izbranePorcije /
-                            Math.max(1, Number(odprtiRecept.stPorcij) || 2)
+                            Math.max(1, Number(odprtiRecept.stPorcij) || 2),
+                            enoteSestavin
                         )}
                       </li>
 
@@ -635,8 +699,7 @@ function App() {
               )}
             </ul>
             <p className="porcije-opomba">
-              Količine sestavin se samodejno prilagodijo izbranemu
-              številu porcij.
+              Količine se prilagodijo porcijam. Preklop pretvarja prepoznane merske enote; druge sestavine ostanejo nespremenjene.
             </p>
           </div>
           <div className="razdelek-podrobnosti">
@@ -1004,20 +1067,25 @@ function App() {
           {prikazaniRecepti.map((item) => {
             return (
               <article className="kartica recept-kartica" key={item.id}>
-                <h3>{item.ime}</h3>
-                <div className="okvir-slike">
-                  {item.slika
-                    ? <img className="slika-recepta" src={item.slika} alt={`Slika jedi: ${item.ime}`} />
-                    : <div className="brez-slike">Slika ni dodana</div>}
-                </div>
-                <p className="opis-recepta">{item.opis || "Kratek opis ni dodan."}</p>
-                <p className="meta">
-                  {item.casPriprave} min · {item.stPorcij || "—"} porcij · {normalizirajZahtevnost(item.zahtevnost || "Zahtevnost ni določena")}
-                  {item.kategorije && ` · ${item.kategorije}`}
-                  {item.vrstaObroka && ` · ${item.vrstaObroka}`}
-                </p>
-
-                <button className="vec-gumb" type="button" onClick={() => odpriRecept(item)}>Več</button>
+                <button
+                  className="recept-kartica-odpri"
+                  type="button"
+                  aria-label={`Odpri recept ${item.ime}`}
+                  onClick={() => odpriRecept(item)}
+                >
+                  <span className="recept-naslov">{item.ime}</span>
+                  <span className="okvir-slike">
+                    {item.slika
+                      ? <img className="slika-recepta" src={item.slika} alt={`Slika jedi: ${item.ime}`} />
+                      : <span className="brez-slike">Slika ni dodana</span>}
+                  </span>
+                  <span className="opis-recepta">{item.opis || "Kratek opis ni dodan."}</span>
+                  <span className="meta">
+                    {item.casPriprave} min · {item.stPorcij || "—"} porcij · {normalizirajZahtevnost(item.zahtevnost || "Zahtevnost ni določena")}
+                    {item.kategorije && ` · ${item.kategorije}`}
+                    {item.vrstaObroka && ` · ${item.vrstaObroka}`}
+                  </span>
+                </button>
 
                 <div className="gumbi gumbi-kartice">
                   <button className="stranski-gumb" type="button" onClick={() => zacniUrejanje(item)}>Uredi</button>

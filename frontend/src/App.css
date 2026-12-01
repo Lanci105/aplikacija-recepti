@@ -306,7 +306,7 @@ input:focus, textarea:focus, select:focus {
   font-size: 1.3rem;
 }
 
-.dodaj-sestavino, .stranski-gumb, .vec-gumb {
+.dodaj-sestavino, .stranski-gumb {
   border: 1px solid #dce4d9;
   background: #f6f8f4;
   color: #3f5945;
@@ -339,7 +339,7 @@ button:hover { transform: translateY(-1px); }
 
 .glavni-gumb { background: #426b4c; color: #fff; }
 .glavni-gumb:hover { background: #34583d; }
-.stranski-gumb:hover, .dodaj-sestavino:hover, .vec-gumb:hover { background: #edf2e9; }
+.stranski-gumb:hover, .dodaj-sestavino:hover { background: #edf2e9; }
 .brisanje-gumb { background: #fff1ed; color: #a54836; }
 .brisanje-gumb:hover { background: #ffe4dc; }
 
@@ -376,7 +376,7 @@ button:hover { transform: translateY(-1px); }
 .stran-vsi .mreza { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
 .stran-vsi .recept-kartica { min-height: 470px; padding: 18px; }
 .stran-vsi .okvir-slike { height: 165px; flex-basis: 165px; }
-.stran-vsi .recept-kartica h3 { min-height: 2.5em; font-size: 1.22rem; }
+.stran-vsi .recept-kartica .recept-naslov { min-height: 2.5em; font-size: 1.22rem; }
 .filtri-receptov { display: grid; grid-template-columns: repeat(3, minmax(150px, 1fr)) auto; align-items: end; gap: 14px; margin: 0 0 22px; padding: 18px; border: 1px solid #e3e9df; border-radius: 16px; background: #fff; }
 .filtri-receptov label { gap: 7px; font-size: 0.82rem; }
 .filtri-receptov select { min-height: 43px; padding: 9px 12px; }
@@ -391,6 +391,25 @@ button:hover { transform: translateY(-1px); }
   flex-direction: column;
   padding: 22px;
 }
+
+.recept-kartica-odpri {
+  display: flex;
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  flex-direction: column;
+  align-items: stretch;
+  border: 0;
+  border-radius: 12px;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  font: inherit;
+}
+
+.recept-kartica-odpri:hover { transform: none; }
+.recept-kartica-odpri:focus-visible { outline: 3px solid #789477; outline-offset: 4px; }
 
 .okvir-slike {
   position: relative;
@@ -413,9 +432,10 @@ button:hover { transform: translateY(-1px); }
   object-position: center;
 }
 
-.brez-slike { color: #829084; font-size: 0.9rem; }
+.brez-slike { display: grid; width: 100%; height: 100%; place-items: center; color: #829084; font-size: 0.9rem; }
 
-.recept-kartica h3 {
+.recept-kartica .recept-naslov {
+  display: block;
   margin: 0;
   min-height: 2.8em;
   color: #2c4733;
@@ -463,8 +483,6 @@ button:hover { transform: translateY(-1px); }
   color: #4c5b50;
   line-height: 1.55;
 }
-
-.vec-gumb { display: block; margin: 14px auto 8px; }
 
 .podrobnosti-recepta { margin-top: 8px; }
 
@@ -617,6 +635,7 @@ button:hover { transform: translateY(-1px); }
 .porcije-izbirnik {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 12px;
   color: #526457;
   font-size: 0.9rem;
@@ -634,6 +653,41 @@ button:hover { transform: translateY(-1px); }
   color: #2c4733;
   font-size: 1.05rem;
 }
+
+.enote-izbirnik {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #526457;
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+
+.enote-stikalo {
+  display: flex;
+  align-items: center;
+  width: 44px;
+  min-width: 44px;
+  min-height: 26px;
+  height: 26px;
+  padding: 3px;
+  border: 1px solid #cbd8c8;
+  border-radius: 999px;
+  background: #e7eee4;
+}
+
+.enote-stikalo > span {
+  display: block;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #426b4c;
+  transition: transform 0.18s ease;
+}
+
+.enote-stikalo.ameriške > span { transform: translateX(18px); }
+.enote-stikalo:hover { transform: none; }
+.enote-stikalo:focus-visible { outline: 3px solid #789477; outline-offset: 3px; }
 
 .porcije-gumb {
   display: flex;

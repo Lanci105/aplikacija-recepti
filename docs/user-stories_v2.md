@@ -68,3 +68,71 @@ Kot uporabnik želim spreminjati število porcij pri izbranem receptu, da se kol
 - [Issue #7: Preračun števila porcij](https://github.com/Lanci105/aplikacija-recepti/issues/7)
 
 ---
+# US-02: Pretvorba ameriških in metričnih enot
+
+**ID:** US-02
+
+**Odgovorni član:** Lana Horvat
+**Ocenjena zahtevnost naloge:** 3/5 (srednja)
+
+## Uporabniška zgodba
+
+Kot uporabnica, ki si ogleduje recept, želim preklopiti med metričnimi in ameriškimi merskimi enotami, da lahko količine sestavin preberem v enotah, ki jih poznam.
+
+## Sprejemni kriteriji
+
+### 1. Prikaz metričnih enot ob odprtju
+
+- **Given:** Uporabnica odpre podrobnosti recepta, ki vsebuje sestavine v gramih in mililitrih.
+- **When:** Se prikaže seznam sestavin.
+- **Then:** Stikalo je nastavljeno na »Metrične«, količine pa so prikazane v metričnih enotah.
+
+### 2. Pretvorba v ameriške enote
+
+- **Given:** Recept vsebuje sestavino »200 g moke« in sestavino »300 ml mleka«.
+- **When:** Uporabnica preklopi stikalo na »Ameriške«.
+- **Then:** Prikaz se spremeni približno v »7,05 oz moke« in »1,27 skodelice mleka«.
+
+### 3. Pretvorba nazaj v metrične enote
+
+- **Given:** Uporabnica gleda sestavine v ameriških enotah.
+- **When:** Preklopi stikalo nazaj na »Metrične«.
+- **Then:** Sistem ponovno prikaže metrične količine, na primer »1 skodelica« kot približno »236,59 ml« in »1 oz« kot približno »28,35 g«.
+
+### 4. Usklajevanje s številom porcij
+
+- **Given:** Recept za 2 porciji vsebuje »200 g moke«.
+- **When:** Uporabnica izbere 4 porcije in ameriške enote.
+- **Then:** Sistem prikaže približno »14,11 oz moke«.
+
+### 5. Neprepoznana sestavina ali enota
+
+- **Given:** Sestavina nima številčne količine ali vsebuje enoto, ki je sistem ne prepozna.
+- **When:** Uporabnica preklopi merske enote.
+- **Then:** Ta sestavina ostane prikazana kot prej, ostale prepoznane sestavine pa se pretvorijo brez napake.
+
+### 6. Nespremenjeni shranjeni recept
+
+- **Given:** Uporabnica je preklopila prikaz enot.
+- **When:** Zapre recept in ga ponovno odpre.
+- **Then:** Recept v podatkovni bazi ostane nespremenjen, prikaz pa se začne v metričnih enotah.
+
+## Podrobnosti implementacije
+
+- Stikalo »Metrične / Ameriške« je ob izbirniku števila porcij v podrobnostih recepta.
+- Frontend pretvarja prepoznane količine samo za prikaz; izvirni zapis sestavin v podatkovni bazi se ne spreminja.
+- Pretvorba je povezana s preračunom porcij, zato najprej upošteva izbrano število porcij in nato prikaže količino v izbranem sistemu.
+- Metrične enote vključujejo g, kg, ml in l; ameriške vključujejo oz, lb, skodelice, jedilne žlice in čajne žličke.
+- Če količina ali merska enota ni prepoznana, se sestavina prikaže nespremenjena.
+- Stikalo je dostopno tudi s tipkovnico in sporoča svoje stanje bralnikom zaslona.
+
+## GitHub – nalogi
+
+| ID | Naziv naloge | Opis | Odgovorni |
+|---|---|---|---|
+| TASK-03 | Stikalo merskih enot | Dodati preklopno stikalo »Metrične / Ameriške« ob izbirniku porcij. | Lana Horvat |
+| TASK-04 | Pretvarjanje količin | Pretvarjati podprte enote v obe smeri, upoštevati izbrane porcije in ohraniti neprepoznane zapise. | Lana Horvat |
+
+## Povezani GitHub Issue
+
+- [Issue #8: Preklop med enotami](https://github.com/Lanci105/aplikacija-recepti/issues/8)

@@ -8,7 +8,7 @@ Ivona Duraković Djordjević, Lana Horvat, Nejc Urisek
 
 - [O projektu](#o-projektu)
 - [Uporabniške zgodbe](docs/user-stories.md)
-- [Uporabniške zgodbe_V2](docs/user-stories_v2.md)
+- [Uporabniške zgodbe (v2)](docs/user-stories_v2.md)
 - [Vizija projekta](#vizija-projekta)
 - [Uporabljene tehnologije](#uporabljene-tehnologije)
 - [Struktura projekta](#struktura-projekta)

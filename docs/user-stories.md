@@ -49,6 +49,8 @@ Kot uporabnik želim iskati recepte po njihovem imenu, da lahko najdem recept, k
 | TASK-01 | Izdelava iskalnega polja | Dodajanje iskalnega polja na stran »Vsi recepti«. | Nejc |
 | TASK-02 | Implementacija iskanja | Omogočanje iskanja receptov po imenu in prikaz ustreznih rezultatov. | Nejc |
 
+### Povezani GitHub Issue
+- [Issue #1: Iskanje receptov po imenu](https://github.com)
 ---
 
 # US-02: Registracija uporabnika
@@ -99,6 +101,9 @@ Kot obiskovalka želim ustvariti uporabniški račun, da lahko uporabljam funkci
 
 Zgodba je vrednostna za obiskovalko, omejena na ustvarjanje računa, ocenljiva in preverljiva z navedenimi kriteriji. Lahko se razvija ločeno od prijave; podrobnosti preverjanja in shranjevanja se lahko dogovorijo med implementacijo.
 
+### Povezani GitHub Issue
+- [Issue #2: Registracija Uporabnika](https://github.com)
+
 ---
 
 # US-03: Prijava uporabnika
@@ -147,6 +152,9 @@ Kot registrirana uporabnica se želim prijaviti v svoj račun, da lahko dostopam
 ## INVEST
 
 Zgodba je vrednostna, omejena na prijavo obstoječe uporabnice, ocenljiva in preverljiva z navedenimi kriteriji. Od registracije je ločena: prijavo je mogoče razviti in preverjati z že obstoječim testnim računom.
+
+### Povezani GitHub Issue
+- [Issue #3: Prijava uporabnika](https://github.com)
 
 ---
 
@@ -200,6 +208,9 @@ Kot prijavljena uporabnica želim urediti ime in e-poštni naslov svojega profil
 | TASK-07 | Profilni zavihek in obrazec | Prikaz profila ter obrazca za spremembo imena, e-pošte in neobvezno gesla. | Ivona Duraković Djordjević |
 | TASK-08 | Shranjevanje sprememb profila | Preverjanje prijave, veljavnosti in enoličnosti podatkov ter shranjevanje posodobljenega profila. | Ivona Duraković Djordjević |
 
+### Povezani GitHub Issue
+- [Issue #4: Urejanje uporabniškega profila](https://github.com)
+
 ---
 
 # US-05: Dodajanje in brisanje komentarja
@@ -252,6 +263,9 @@ Kot prijavljen uporabnik želim dodati komentar k receptu in po potrebi izbrisat
 | TASK-09 | Obrazec in prikaz komentarjev | Dodajanje komentarja na strani recepta ter prikaz avtorja, datuma in besedila. | Ivona Duraković Djordjević |
 | TASK-10 | Brisanje lastnega komentarja | Omogočanje izbrisa komentarja avtorju ter zavrnitev izbrisa komentarjev drugih uporabnikov. | Ivona Duraković Djordjević |
 
+### Povezani GitHub Issue
+- [Issue #5: Dodajanje in brisanje komentarja](https://github.com)
+
 ---
 
 # US-06: Ocenjevanje recepta
@@ -302,3 +316,6 @@ Kot prijavljen uporabnik želim oceniti recept z lestvico od 1 do 5 zvezdic, kje
 |---|---|---|---|
 | TASK-11 | Izbira ocene | Dodajanje izbire ocene od 1 do 5 v obrazec za komentar in prikaz zvezdic. | Ivona Duraković Djordjević |
 | TASK-12 | Preverjanje in prikaz povprečja | Preverjanje dovoljenega razpona ocene ter prikaz povprečne ocene in števila ocen pri receptu. | Ivona Duraković Djordjević |
+
+### Povezani GitHub Issue
+- [Issue #6: Ocenjevanje recepta](https://github.com)

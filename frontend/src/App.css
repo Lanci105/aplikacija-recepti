@@ -100,7 +100,10 @@ button, input, textarea, select { font: inherit; }
 .uvodna-povezava { background: transparent; color: #3f5945; }
 .uvodna-povezava:hover { background: rgb(255 255 255 / 55%); }
 .uvodna-slika { position: relative; min-height: 310px; overflow: visible; }
-.uvodna-slika > img { width: 100%; height: 360px; border-radius: 46% 46% 18px 18px; object-fit: cover; box-shadow: 0 24px 50px rgb(46 66 50 / 15%); }
+.uvodna-slika-gumb { display: block; width: 100%; min-height: 0; height: 360px; padding: 0; overflow: hidden; border: 0; border-radius: 46% 46% 18px 18px; background: transparent; }
+.uvodna-slika-gumb img { display: block; width: 100%; height: 100%; border-radius: inherit; object-fit: cover; box-shadow: 0 24px 50px rgb(46 66 50 / 15%); }
+.uvodna-slika-gumb:hover { transform: none; }
+.uvodna-slika-gumb:focus-visible { outline: 3px solid #789477; outline-offset: 5px; }
 .uvodna-slika-nadomestek { display: grid; height: 360px; place-content: center; border-radius: 46% 46% 18px 18px; background: linear-gradient(145deg, #d6e0ce, #f7f3e9); color: #426b4c; text-align: center; }
 .uvodna-slika-nadomestek span { font-size: 5rem; }
 .uvodna-slika-nadomestek p { font-family: Georgia, "Times New Roman", serif; font-size: 1.4rem; }
@@ -553,7 +556,7 @@ button:hover { transform: translateY(-1px); }
   .stran-vsi .mreza, .filtri-receptov { grid-template-columns: 1fr; }
   .uvodna-pasica { grid-template-columns: 1fr; gap: 26px; padding: 28px 23px; border-radius: 20px; }
   .uvodna-slika { min-height: 230px; }
-  .uvodna-slika > img, .uvodna-slika-nadomestek { height: 260px; }
+  .uvodna-slika-gumb, .uvodna-slika-nadomestek { height: 260px; }
   .plavajoca-oznaka { right: -6px; bottom: 10px; }
   .domov-uvod { margin-top: 56px; }
   .predlogi-kategorij { grid-template-columns: 1fr; margin-bottom: 56px; }

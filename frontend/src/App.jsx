@@ -112,6 +112,30 @@ function izberiNakljucneRecepte(seznam, stevilo = 4) {
   return premesani.slice(0, stevilo);
 }
 
+// Za uvodno sliko izbere naključen recept s sliko in se, kadar je mogoče, izogne prejšnjemu izboru.
+function izberiNakljucniReceptZaUvod(seznam) {
+  const receptiSSlikami = seznam.filter((item) => item.slika);
+  if (!receptiSSlikami.length) return null;
+
+  let prejsnjiId = null;
+  try {
+    prejsnjiId = window.localStorage.getItem("recepti-zadnja-uvodna-slika");
+  } catch {
+    // Če brskalnik blokira localStorage, še vedno izberemo naključen recept.
+  }
+
+  const drugiRecepti = receptiSSlikami.filter((item) => String(item.id) !== prejsnjiId);
+  const kandidati = drugiRecepti.length ? drugiRecepti : receptiSSlikami;
+  const izbor = kandidati[Math.floor(Math.random() * kandidati.length)];
+
+  try {
+    window.localStorage.setItem("recepti-zadnja-uvodna-slika", String(izbor.id));
+  } catch {
+    // Prikaz slike deluje tudi brez shranjevanja zadnjega izbora.
+  }
+  return izbor;
+}
+
 //poenoti zapis vrste obroka, da se stare vrednosti »Sladice« pokažejo kot »Sladica«.
 function normalizirajVrstoObroka(vrsta) {
   const besedilo = vrsta.trim().replace(/\s+/g, " ");
@@ -167,6 +191,7 @@ function App() {
   //stanje aplikacije - recepti, obrazec, filtri, trenutno odprta stran in sporočila.
   const [recepti, setRecepti] = useState([]);
   const [receptiZaNavdih, setReceptiZaNavdih] = useState([]);
+  const [uvodniRecept, setUvodniRecept] = useState(null);
   const [filtri, setFiltri] = useState({ zahtevnost: "", kategorija: "", vrstaObroka: "" });
   const [recept, setRecept] = useState(prazenRecept);
   const [sestavine, setSestavine] = useState([""]);
@@ -214,6 +239,7 @@ function App() {
       const nalozeniRecepti = await odgovor.json();
       setRecepti(nalozeniRecepti);
       setReceptiZaNavdih(izberiNakljucneRecepte(nalozeniRecepti, 4));
+      setUvodniRecept(izberiNakljucniReceptZaUvod(nalozeniRecepti));
     } catch {
       setNapaka("Povezava z backendom ni uspela. Preveri, ali ta deluje na portu 8081.");
     } finally {
@@ -765,8 +791,10 @@ function App() {
               </div>
             </div>
             <div className="uvodna-slika">
-              {recepti.find((item) => item.slika)?.slika
-                ? <img src={recepti.find((item) => item.slika).slika} alt="Izbrana jed iz zbirke receptov" />
+              {uvodniRecept?.slika
+                ? <button className="uvodna-slika-gumb" type="button" aria-label={`Odpri recept ${uvodniRecept.ime}`} onClick={() => odpriRecept(uvodniRecept)}>
+                    <img src={uvodniRecept.slika} alt={`Slika recepta: ${uvodniRecept.ime}`} />
+                  </button>
                 : <div className="uvodna-slika-nadomestek"><span>✿</span><p>Dobro in domače</p></div>}
               <div className="plavajoca-oznaka"><span>✦</span> Ideje za vsak dan</div>
             </div>

@@ -2,6 +2,7 @@ package backend;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.Map;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -19,18 +20,26 @@ import org.springframework.transaction.annotation.Transactional;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpSession;
 
 @Tag(name = "Recepti", description = "Dodajanje, prikaz, urejanje in brisanje receptov")
 @RestController 
 @RequestMapping("/api/recepti") //kje je metoda dosegljiva
 public class ReceptController {
 
+    private static final String SESSION_USER_ID = "uporabnikId";
+
     private final ReceptRepository receptRepository; //polje final za to da je vedno isti repozitorij
     private final KomentarRepository komentarRepository;
+    private final UporabnikRepository uporabnikRepository;
+    private final PriljubljenReceptRepository priljubljenRepository;
 
-    public ReceptController(ReceptRepository receptRepository, KomentarRepository komentarRepository) {
+    public ReceptController(ReceptRepository receptRepository, KomentarRepository komentarRepository, UporabnikRepository uporabnikRepository, PriljubljenReceptRepository priljubljenRepository) {
         this.receptRepository = receptRepository;
         this.komentarRepository = komentarRepository;
+        this.uporabnikRepository = uporabnikRepository;
+        this.priljubljenRepository = priljubljenRepository;
     }
 
     //pridobi recepte
@@ -52,7 +61,14 @@ public class ReceptController {
     //nov recept
     @Operation(summary = "Dodaj recept", description = "Shrani nov recept v podatkovno bazo.")
     @PostMapping
-    public ResponseEntity<Recept> dodaj(@Valid @RequestBody Recept recept) {
+    public ResponseEntity<?> dodaj(@Valid @RequestBody Recept recept, HttpServletRequest httpZahteva) {
+        HttpSession seja = httpZahteva.getSession(false);
+        if (seja == null || !(seja.getAttribute(SESSION_USER_ID) instanceof Long uporabnikId)) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("sporocilo", "Za dodajanje recepta se prijavi."));
+        }
+        Uporabnik avtor = uporabnikRepository.findById(uporabnikId).orElse(null);
+        if (avtor == null) return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("sporocilo", "Uporabnik ni prijavljen."));
+        recept.setAvtor(avtor);
         Recept shranjenRecept = receptRepository.save(recept);
         return ResponseEntity.status(HttpStatus.CREATED).body(shranjenRecept);
     }
@@ -95,6 +111,7 @@ public class ReceptController {
         }
 
         komentarRepository.deleteByRecept_Id(id);
+        priljubljenRepository.deleteByRecept_Id(id);
         receptRepository.deleteById(id);
         return ResponseEntity.noContent().build();
     }

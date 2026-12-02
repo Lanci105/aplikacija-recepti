@@ -6,6 +6,7 @@ import "./App.css";
 //povezava z api in obrazci
 const API_URL = "http://localhost:8081/api/recepti";
 const AUTH_URL = "http://localhost:8081/api/auth";
+const PROFIL_URL = "http://localhost:8081/api/profil";
 const kategorije = ["Vegansko", "Vegetarijansko", "Pescetarijansko", "Visokobeljakovinsko", "Visokokalorično", "Brez glutena", "Brez laktoze", "Drugo"];
 const vrsteObroka = ["Zajtrk", "Kosilo", "Večerja", "Sladica", "Prigrizek"];
 
@@ -203,6 +204,11 @@ function App() {
   const [aktivnaStran, setAktivnaStran] = useState("domov");
   const [meniMobilniOdprt, setMeniMobilniOdprt] = useState(false);
   const [uporabnik, setUporabnik] = useState(null);
+  const [mojiRecepti, setMojiRecepti] = useState([]);
+  const [priljubljeniRecepti, setPriljubljeniRecepti] = useState([]);
+  const [profilniZavihek, setProfilniZavihek] = useState("moji");
+  const [profilNalaganje, setProfilNalaganje] = useState(false);
+  const [profilNapaka, setProfilNapaka] = useState("");
   const [komentarji, setKomentarji] = useState([]);
   const [vsebinaKomentarja, setVsebinaKomentarja] = useState("");
   const [ocenaKomentarja, setOcenaKomentarja] = useState(5);
@@ -260,6 +266,59 @@ function App() {
       .then((prijavljeni) => { if (prijavljeni) setUporabnik(prijavljeni); })
       .catch(() => {});
   }, []);
+
+  // Profil in shranjeni recepti so vezani na prijavljeno sejo.
+  useEffect(() => {
+    if (!uporabnik) {
+      setMojiRecepti([]);
+      setPriljubljeniRecepti([]);
+      return undefined;
+    }
+    let preklicano = false;
+    async function naloziPodatkeProfila() {
+      setProfilNalaganje(true);
+      setProfilNapaka("");
+      try {
+        const priljubljeniOdgovor = await fetch(`${PROFIL_URL}/priljubljeni`, { credentials: "include" });
+        if (!priljubljeniOdgovor.ok) throw new Error("Priljubljenih receptov ni bilo mogoče naložiti.");
+        const priljubljeni = await priljubljeniOdgovor.json();
+        if (!preklicano) setPriljubljeniRecepti(priljubljeni);
+
+        if (aktivnaStran === "profil") {
+          const mojiOdgovor = await fetch(`${PROFIL_URL}/moji-recepti`, { credentials: "include" });
+          if (!mojiOdgovor.ok) throw new Error("Tvojih receptov ni bilo mogoče naložiti.");
+          const moji = await mojiOdgovor.json();
+          if (!preklicano) setMojiRecepti(moji);
+        }
+      } catch (napakaZahteve) {
+        if (!preklicano) setProfilNapaka(napakaZahteve.message || "Podatkov profila ni bilo mogoče naložiti.");
+      } finally {
+        if (!preklicano) setProfilNalaganje(false);
+      }
+    }
+    naloziPodatkeProfila();
+    return () => { preklicano = true; };
+  }, [uporabnik?.id, aktivnaStran]);
+
+  async function preklopiPriljubljeni(receptZaShranjevanje) {
+    if (!uporabnik) {
+      setPrijavnoOknoOdprto(true);
+      return;
+    }
+    const jePriljubljen = priljubljeniRecepti.some((item) => item.id === receptZaShranjevanje.id);
+    try {
+      const odgovor = await fetch(`${PROFIL_URL}/priljubljeni/${receptZaShranjevanje.id}`, {
+        method: jePriljubljen ? "DELETE" : "POST",
+        credentials: "include",
+      });
+      if (!odgovor.ok) throw new Error("Priljubljenega recepta ni bilo mogoče posodobiti.");
+      setPriljubljeniRecepti((trenutni) => jePriljubljen
+        ? trenutni.filter((item) => item.id !== receptZaShranjevanje.id)
+        : [receptZaShranjevanje, ...trenutni]);
+    } catch (napakaZahteve) {
+      setNapaka(napakaZahteve.message || "Povezava z zaledjem ni uspela.");
+    }
+  }
 
 
   useEffect(() => {
@@ -485,6 +544,7 @@ function App() {
       const odgovor = await fetch(url, {
         method: metoda,
         headers: { "Content-Type": "application/json" },
+        credentials: "include",
         body: JSON.stringify(podatki),
       });
 
@@ -495,7 +555,11 @@ function App() {
 
       ponastaviObrazec();
       await naloziRecepte();
-      setObvestilo(urejanjeId ? "Recept je posodobljen." : "Recept je dodan.");
+    if (!urejanjeId && aktivnaStran === "profil") {
+      const mojOdgovor = await fetch(`${PROFIL_URL}/moji-recepti`, { credentials: "include" });
+      if (mojOdgovor.ok) setMojiRecepti(await mojOdgovor.json());
+    }
+    setObvestilo(urejanjeId ? "Recept je posodobljen." : "Recept je dodan.");
     } catch (error) {
       setNapaka(error.message);
     }
@@ -643,7 +707,21 @@ function App() {
       )}
 
       {profilnoOknoOdprto && uporabnik && (
-        <ProfileModal uporabnik={uporabnik} onClose={() => setProfilnoOknoOdprto(false)} onSaved={setUporabnik} />
+        <ProfileModal
+          uporabnik={uporabnik}
+          onClose={() => setProfilnoOknoOdprto(false)}
+          onSaved={setUporabnik}
+          onDeleted={() => {
+            setUporabnik(null);
+            setMojiRecepti([]);
+            setPriljubljeniRecepti([]);
+            setProfilNalaganje(false);
+            setAktivnaStran("domov");
+            setObvestilo("Profil je izbrisan.");
+            naloziRecepte();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }}
+        />
       )}
 
       <main className={`stran ${aktivnaStran === "domov" && !odprtiRecept ? "stran-domov" : ""} ${aktivnaStran === "vsi" ? "stran-vsi" : ""}`}>
@@ -659,6 +737,9 @@ function App() {
               <p className="opis-podrobnosti">{odprtiRecept.opis || "Kratek opis ni dodan."}</p>
               <p className="meta-podrobnosti">{odprtiRecept.casPriprave} min · {izbranePorcije} porcij · {normalizirajZahtevnost(odprtiRecept.zahtevnost || "Zahtevnost ni določena")}</p>              {komentarji.length > 0 && <p className="povprecna-ocena">★ { (komentarji.reduce((vsota, komentar) => vsota + komentar.ocena, 0) / komentarji.length).toFixed(1) } / 5 <span>({komentarji.length} {komentarji.length === 1 ? "ocena" : "ocen"})</span></p>}
               <p className="oznaki">{[odprtiRecept.kategorije, odprtiRecept.vrstaObroka].filter(Boolean).join(" · ")}</p>
+              <button className={`srcek-gumb ${priljubljeniRecepti.some((item) => item.id === odprtiRecept.id) ? "shranjen" : ""}`} type="button" aria-pressed={priljubljeniRecepti.some((item) => item.id === odprtiRecept.id)} onClick={() => preklopiPriljubljeni(odprtiRecept)}>
+                {priljubljeniRecepti.some((item) => item.id === odprtiRecept.id) ? "♥ Shranjeno med priljubljene" : "♡ Shrani med priljubljene"}
+              </button>
             </div>
           </div>
           <div className="razdelek-podrobnosti">
@@ -837,13 +918,42 @@ function App() {
         <header className="glava">
           <p className="oznaka">MOJA KUHARSKA ZBIRKA</p>
           <h1>Moj profil</h1>
-          <p>Upravljaj podatke svojega računa.</p>
+          <p>Uredi svoje podatke in zberi recepte, ki so ti všeč.</p>
         </header>
         <section className="kartica profil-podatki">
           <div className="profil-avatar" aria-hidden="true">{uporabnik.ime?.trim()?.charAt(0)?.toLocaleUpperCase("sl-SI") || "✿"}</div>
           <div className="profil-identiteta"><h2>{uporabnik.ime}</h2><p>{uporabnik.email}</p></div>
           <button className="stranski-gumb" type="button" onClick={() => setProfilnoOknoOdprto(true)}>Uredi profil</button>
         </section>
+        <div className="profilni-zavihki" role="tablist" aria-label="Zbirke v profilu">
+          <button type="button" role="tab" aria-selected={profilniZavihek === "moji"} className={profilniZavihek === "moji" ? "izbran" : ""} onClick={() => setProfilniZavihek("moji")}>Tvoji recepti <span>{mojiRecepti.length}</span></button>
+          <button type="button" role="tab" aria-selected={profilniZavihek === "priljubljeni"} className={profilniZavihek === "priljubljeni" ? "izbran" : ""} onClick={() => setProfilniZavihek("priljubljeni")}>Priljubljeni <span>{priljubljeniRecepti.length}</span></button>
+        </div>
+        {profilNapaka && <p className="napaka" role="alert">{profilNapaka}</p>}
+        {profilNalaganje ? <p>Nalagam tvojo zbirko …</p> : (() => {
+          const seznamProfila = profilniZavihek === "moji" ? mojiRecepti : priljubljeniRecepti;
+          if (seznamProfila.length === 0) {
+            return <div className="prazno profil-prazno">
+              <h2>{profilniZavihek === "moji" ? "Še nimaš svojih receptov" : "Še nimaš priljubljenih receptov"}</h2>
+              <p>{profilniZavihek === "moji" ? "Ko dodaš recept, ga boš našla tukaj." : "Pri receptih izberi srček in shrani idejo za pozneje."}</p>
+              {profilniZavihek === "moji" && <button className="glavni-gumb" type="button" onClick={odpriDodajanjeRecepta}>＋ Dodaj svoj recept</button>}
+              {profilniZavihek === "moji" && <small>Recepti, dodani pred uvedbo profila, nimajo shranjenega avtorja.</small>}
+              {profilniZavihek === "priljubljeni" && <button className="glavni-gumb" type="button" onClick={() => { setAktivnaStran("vsi"); window.scrollTo({ top: 0, behavior: "smooth" }); }}>Razišči recepte</button>}
+            </div>;
+          }
+          return <div className="profilni-recepti">
+            {seznamProfila.map((item) => <article className="kartica profilni-recept" key={item.id}>
+              <button className="profilni-recept-odpri" type="button" onClick={() => odpriRecept(item)}>
+                <span className="profilni-recept-slika">{item.slika ? <img src={item.slika} alt="" /> : <span>✿</span>}</span>
+                <span><strong>{item.ime}</strong><small>{item.casPriprave || "—"} min · {item.vrstaObroka || "Domača jed"}</small></span>
+              </button>
+              <div className="profilni-recept-gumbi">
+                {profilniZavihek === "moji" && <button className="stranski-gumb" type="button" onClick={() => zacniUrejanje(item)}>Uredi</button>}
+                {profilniZavihek === "priljubljeni" && <button className="stranski-gumb" type="button" onClick={() => preklopiPriljubljeni(item)}>Odstrani iz priljubljenih</button>}
+              </div>
+            </article>)}
+          </div>;
+        })()}
       </section>
       ) : (
       <>
@@ -1106,6 +1216,9 @@ function App() {
           {prikazaniRecepti.map((item) => {
             return (
               <article className="kartica recept-kartica" key={item.id}>
+                <button className={`srcek-gumb srcek-kartica ${priljubljeniRecepti.some((receptIzZbirke) => receptIzZbirke.id === item.id) ? "shranjen" : ""}`} type="button" aria-label={priljubljeniRecepti.some((receptIzZbirke) => receptIzZbirke.id === item.id) ? `Odstrani ${item.ime} iz priljubljenih` : `Shrani ${item.ime} med priljubljene`} aria-pressed={priljubljeniRecepti.some((receptIzZbirke) => receptIzZbirke.id === item.id)} onClick={() => preklopiPriljubljeni(item)}>
+                  {priljubljeniRecepti.some((receptIzZbirke) => receptIzZbirke.id === item.id) ? "♥" : "♡"}
+                </button>
                 <button
                   className="recept-kartica-odpri"
                   type="button"

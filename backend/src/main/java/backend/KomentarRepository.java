@@ -12,4 +12,6 @@ public interface KomentarRepository extends JpaRepository<Komentar, Long> {
     Optional<Komentar> findByIdAndRecept_Id(Long id, Long receptId);
 
     void deleteByRecept_Id(Long receptId);
+
+    void deleteByAvtor_Id(Long avtorId);
 }

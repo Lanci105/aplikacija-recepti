@@ -31,12 +31,10 @@ Glavne funkcionalnosti:
 - Slike receptov se v brskalniku pomanjšajo in shranijo skupaj z receptom.
 - Registracija, prijava in odjava uporabnika.
 - Urejanje profila: sprememba imena in e-pošte ter neobvezna sprememba gesla.
-- Dodajanje komentarjev in ocen od 1 (najnižja) do 5 (najvišja) zvezdic ter prikaz povprečne ocene.
-- Prijavljeni uporabnik lahko izbriše svoje komentarje.
 - Potrditev pred brisanjem in obvestila po uspešnih spremembah.
 - Swagger UI za pregled in preizkušanje REST API-ja.
 
-Projekt je namenjen lokalnemu zagonu in študijskemu prikazu. Za urejanje profila, oddajo komentarja ali ocene mora biti uporabnik prijavljen.
+Projekt je namenjen lokalnemu zagonu in študijskemu prikazu. Za urejanje profila mora biti uporabnik prijavljen.
 
 ## Vizija projekta
 
@@ -55,13 +53,12 @@ Namen aplikacije je olajšati organizacijo receptov in načrtovanje priprave jed
 - Iskanje receptov po imenu in filtriranje glede na njihove lastnosti; iskanje je na voljo tudi obiskovalcem.
 - Registracija obiskovalca in prijava v uporabniški račun.
 - Urejanje osebnega profila, vključno z neobvezno spremembo gesla.
-- Dodajanje komentarjev z oceno na lestvici od 1 (najnižja) do 5 (najvišja) zvezdic ter prikaz povprečne ocene; za oddajo je potrebna prijava.
 - Shranjevanje receptov v podatkovni bazi PostgreSQL.
 - Uporaba spletnega vmesnika za delo z recepti in REST API-ja za povezavo med vmesnikom in zaledjem.
 
 ### Obseg rešitve in morebitne omejitve
 
-Aplikacija omogoča upravljanje receptov in njihovo pregledovanje v okviru enega projekta. Vključuje uporabniški vmesnik, zaledni del v Spring Bootu in podatkovno bazo PostgreSQL. Implementirani so registracija, prijava, odjava, urejanje profila, komentarji in ocene receptov. Aplikacija ne omogoča spletnega naročanja sestavin, samodejnega izračuna hranilnih vrednosti ali uvoza receptov z drugih spletnih strani.
+Aplikacija omogoča upravljanje receptov in njihovo pregledovanje v okviru enega projekta. Vključuje uporabniški vmesnik, zaledni del v Spring Bootu in podatkovno bazo PostgreSQL. Implementirani so registracija, prijava, odjava in urejanje profila. Aplikacija ne omogoča spletnega naročanja sestavin, samodejnega izračuna hranilnih vrednosti ali uvoza receptov z drugih spletnih strani.
 
 Fotografije receptov so odvisne od načina shranjevanja oziroma dostopnosti slik. Za uporabo aplikacije morajo biti zagnani zaledni strežnik, uporabniški vmesnik in podatkovna baza.
 
@@ -101,9 +98,6 @@ Aplikacija_recepti/
 │   │   │   ├── Uporabnik.java            # JPA entiteta uporabniškega računa
 │   │   │   ├── UporabnikRepository.java  # Dostop do uporabniških računov
 │   │   │   ├── AuthController.java       # Registracija, prijava, profil in odjava
-│   │   │   ├── Komentar.java             # Komentar in ocena recepta
-│   │   │   ├── KomentarController.java   # Prikaz in upravljanje komentarjev
-│   │   │   ├── KomentarRepository.java   # Dostop do komentarjev
 │   │   │   ├── AuthNapakaHandler.java    # Berljiva sporočila za neveljavne vnose
 │   │   │   └── SpletnaKonfiguracija.java # CORS in uporaba seje iz frontenda
 │   │   ├── main/resources/
@@ -118,7 +112,7 @@ Aplikacija_recepti/
 │   ├── public/                           # Statične javne datoteke in ikone
 │   ├── src/
 │   │   ├── assets/                       # Slike in drugi uvoženi viri
-│   │   ├── App.jsx                       # Strani, recepti, komentarji in klici API-ja
+│   │   ├── App.jsx                       # Strani, recepti, profili in klici API-ja
 │   │   ├── App.css                       # Slogi aplikacije in odzivna postavitev
 │   │   ├── AuthModal.jsx                 # Okno za prijavo in registracijo
 │   │   ├── AuthModal.css                 # Slogi prijavnega in registracijskega okna
@@ -235,9 +229,6 @@ Ko backend teče, odpri [Swagger UI](http://localhost:8081/swagger-ui/index.html
 | `POST` | `/api/auth/prijava` | Preveri podatke in prijavi uporabnika. |
 | `GET` | `/api/auth/jaz` | Vrne podatke trenutno prijavljenega uporabnika. |
 | `PUT` | `/api/auth/jaz` | Posodobi ime in e-pošto; geslo spremeni, če sta podani trenutno in novo geslo. |
-| `GET` | `/api/recepti/{receptId}/komentarji` | Vrne komentarje in ocene recepta. |
-| `POST` | `/api/recepti/{receptId}/komentarji` | Doda komentar in oceno prijavljenega uporabnika. |
-| `DELETE` | `/api/recepti/{receptId}/komentarji/{komentarId}` | Izbriše komentar prijavljenega uporabnika, če je njegov avtor. |
 | `POST` | `/api/auth/odjava` | Odjavi uporabnika. |
 
 Gesla se shranjujejo kot BCrypt zgoščene vrednosti, ne kot navadno besedilo. Prijava uporablja strežniško sejo. Za osebne funkcije mora zahteva vključevati prijavno sejo. Uporabniških gesel ne shranjuj v dokumentacijo ali Git.
@@ -258,12 +249,12 @@ Pri ustvarjanju repozitorija na GitHubu izberi vidnost **Public**. V **Settings 
 - **JavaScript/React:** komponente uporabljajo `UpperCamelCase`, funkcije in spremenljivke `camelCase`. Uporabi dva presledka za zamik.
 - **CSS:** imena razredov so opisna in uporabljajo vezaje, na primer `.recept-kartica`.
 - Uporabi UTF-8 in ohranjaj slovenske šumnike v prikazanih besedilih.
-- Imena naj bodo razumljiva, komentarji pa naj pojasnijo namen ali razlog za manj očiten del kode.
+- Imena naj bodo razumljiva, komentarji v kodi pa naj pojasnijo namen ali razlog za manj očiten del.
 - Sporočila commitov naj bodo kratka in naj povedo, kaj se je spremenilo, na primer `feat: add recipe category filter`, `fix: show uploaded image` ali `docs: update setup guide`.
 
 # Besednjak domenskih izrazov
 
-Besednjak pojasnjuje izraze, ki se pojavljajo v aplikaciji za recepte in njenih primerih uporabe. Izrazi, ki se nanašajo na uporabniške račune, komentarje in ocenjevanje, opisujejo funkcionalnosti aplikacije.
+Besednjak pojasnjuje izraze, ki se pojavljajo v aplikaciji za recepte in njenih primerih uporabe.
 
 ## Recepti in priprava jedi
 
@@ -290,16 +281,14 @@ Besednjak pojasnjuje izraze, ki se pojavljajo v aplikaciji za recepte in njenih 
 - **Uporabniški račun** — osebni zapis uporabnika, ustvarjen z registracijo. Primeri uporabe predvidevajo podatke, kot so ime, e-poštni naslov in geslo.
 - **Registracija** — postopek ustvarjanja novega uporabniškega računa.
 - **Prijava** — postopek, pri katerem registrirani uporabnik z e-poštnim naslovom in geslom dostopa do svojega računa.
-- **Prijavljen uporabnik** — uporabnik, ki je uspešno opravil prijavo. Urejanje profila ter oddaja ali brisanje lastnega komentarja in ocene so namenjeni prijavljenim uporabnikom.
+- **Prijavljen uporabnik** — uporabnik, ki je uspešno opravil prijavo. Urejanje profila je namenjeno prijavljenim uporabnikom.
 - **Uporabniška seja** — obdobje, v katerem si aplikacija zapomni, da je uporabnik prijavljen. Po poteku seje se mora uporabnik ponovno prijaviti.
-- **Ocena recepta** — vrednost na lestvici od 1 (najnižja) do 5 (najvišja) zvezdic, s katero prijavljeni uporabnik izrazi svoje mnenje o receptu.
-- **Povprečna ocena** — povprečje oddanih ocen recepta, prikazano kot pomoč pri izbiri jedi.
 
 ## Stanje funkcionalnosti
 
 Iskanje po imenu ter filtri po času priprave, kategoriji in vrsti obroka so na voljo v zalednem delu. V uporabniškem vmesniku so na voljo filtri za zahtevnost, kategorijo in vrsto obroka. Iskalno polje po imenu še ni izdelano.
 
-Komentarje in ocene lahko dodajo prijavljeni uporabniki. Prijavljeni uporabnik lahko izbriše svoj komentar. Profil lahko ureja samo njegov lastnik.
+Profil lahko ureja samo njegov lastnik.
 
 ## Diagram primerov uporabe
 ![Diagram primerov uporabe](backend/Slike/APLIKACIJAZARECEPTE.drawio.png)
@@ -315,7 +304,6 @@ Diagram prikazuje štiri glavne razrede aplikacije za recepte.
     
     •    Uporabnik predstavlja osebo z računom. Uporabnik se lahko registrira, prijavi in uredi svoje podatke. Brisanje računa je načrtovana funkcionalnost. Geslo je shranjeno kot zgoščena vrednost.
     
-    •    Komentar vsebuje besedilo, oceno od 1 do 5 in datum objave. Vsak komentar je povezan z enim uporabnikom in enim receptom. Uporabnik lahko doda komentar ali izbriše svojega.
     
     •    PriljubljenRecept povezuje uporabnika z receptom, ki ga je shranil med priljubljene. Dodajanje in odstranjevanje priljubljenih receptov sta načrtovani funkcionalnosti.
 

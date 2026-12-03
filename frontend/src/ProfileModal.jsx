@@ -38,7 +38,7 @@ function ProfileModal({ uporabnik, onClose, onSaved, onDeleted }) {
   }
 
   async function izbrisiProfil() {
-    const potrjeno = window.confirm("Ali res želiš trajno izbrisati profil? Izbrisani bodo tudi tvoji recepti, komentarji in priljubljeni recepti. Tega ni mogoče razveljaviti.");
+    const potrjeno = window.confirm("Ali res želiš trajno izbrisati profil? Izbrisani bodo tudi tvoji recepti in priljubljeni recepti. Tega ni mogoče razveljaviti.");
     if (!potrjeno) return;
     setNapaka("");
     setNalaganje(true);

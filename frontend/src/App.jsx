@@ -209,9 +209,6 @@ function App() {
   const [profilniZavihek, setProfilniZavihek] = useState("moji");
   const [profilNalaganje, setProfilNalaganje] = useState(false);
   const [profilNapaka, setProfilNapaka] = useState("");
-  const [komentarji, setKomentarji] = useState([]);
-  const [vsebinaKomentarja, setVsebinaKomentarja] = useState("");
-  const [ocenaKomentarja, setOcenaKomentarja] = useState(5);
   const [prijavnoOknoOdprto, setPrijavnoOknoOdprto] = useState(false);
   const [profilnoOknoOdprto, setProfilnoOknoOdprto] = useState(false);
   const [prejsnjaStran, setPrejsnjaStran] = useState("domov");
@@ -321,20 +318,6 @@ function App() {
   }
 
 
-  useEffect(() => {
-    if (!odprtiRecept) {
-      setKomentarji([]);
-      setVsebinaKomentarja("");
-      setOcenaKomentarja(5);
-      return undefined;
-    }
-    let preklicano = false;
-    fetch(`${API_URL}/${odprtiRecept.id}/komentarji`)
-      .then((odgovor) => odgovor.ok ? odgovor.json() : [])
-      .then((seznam) => { if (!preklicano) setKomentarji(seznam); })
-      .catch(() => { if (!preklicano) setNapaka("Komentarjev ni bilo mogoče naložiti."); });
-    return () => { preklicano = true; };
-  }, [odprtiRecept?.id]);
   // Ob odprtju recepta nastavimo prvotno število porcij.
   useEffect(() => {
     if (odprtiRecept) {
@@ -351,43 +334,6 @@ function App() {
     setAktivnaStran("dodaj");
     setMeniMobilniOdprt(false);
     window.scrollTo({ top: 0, behavior: "smooth" });
-  }
-
-  async function shraniKomentar(event) {
-    event.preventDefault();
-    if (!uporabnik) {
-      setNapaka("Za dodajanje komentarja se najprej prijavi.");
-      setPrijavnoOknoOdprto(true);
-      return;
-    }
-    try {
-      const odgovor = await fetch(`${API_URL}/${odprtiRecept.id}/komentarji`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        credentials: "include",
-        body: JSON.stringify({ vsebina: vsebinaKomentarja, ocena: Number(ocenaKomentarja) }),
-      });
-      const podatki = await odgovor.json().catch(() => ({}));
-      if (!odgovor.ok) throw new Error(podatki.sporocilo || "Komentarja ni bilo mogoče shraniti.");
-      setKomentarji((trenutni) => [podatki, ...trenutni]);
-      setVsebinaKomentarja("");
-      setOcenaKomentarja(5);
-      setObvestilo("Komentar je shranjen.");
-      setNapaka("");
-    } catch (napakaZahteve) {
-      setNapaka(napakaZahteve.message);
-    }
-  }
-
-  async function izbrisiKomentar(komentarId) {
-    if (!window.confirm("Ali res želiš izbrisati ta komentar?")) return;
-    try {
-      const odgovor = await fetch(`${API_URL}/${odprtiRecept.id}/komentarji/${komentarId}`, { method: "DELETE", credentials: "include" });
-      if (!odgovor.ok) throw new Error("Komentarja ni bilo mogoče izbrisati.");
-      setKomentarji((trenutni) => trenutni.filter((komentar) => komentar.id !== komentarId));
-    } catch (napakaZahteve) {
-      setNapaka(napakaZahteve.message);
-    }
   }
 
   async function odjaviUporabnika() {
@@ -735,7 +681,7 @@ function App() {
               <p className="oznaka">RECEPT</p>
               <h2>{odprtiRecept.ime}</h2>
               <p className="opis-podrobnosti">{odprtiRecept.opis || "Kratek opis ni dodan."}</p>
-              <p className="meta-podrobnosti">{odprtiRecept.casPriprave} min · {izbranePorcije} porcij · {normalizirajZahtevnost(odprtiRecept.zahtevnost || "Zahtevnost ni določena")}</p>              {komentarji.length > 0 && <p className="povprecna-ocena">★ { (komentarji.reduce((vsota, komentar) => vsota + komentar.ocena, 0) / komentarji.length).toFixed(1) } / 5 <span>({komentarji.length} {komentarji.length === 1 ? "ocena" : "ocen"})</span></p>}
+              <p className="meta-podrobnosti">{odprtiRecept.casPriprave} min · {izbranePorcije} porcij · {normalizirajZahtevnost(odprtiRecept.zahtevnost || "Zahtevnost ni določena")}</p>
               <p className="oznaki">{[odprtiRecept.kategorije, odprtiRecept.vrstaObroka].filter(Boolean).join(" · ")}</p>
               <button className={`srcek-gumb ${priljubljeniRecepti.some((item) => item.id === odprtiRecept.id) ? "shranjen" : ""}`} type="button" aria-pressed={priljubljeniRecepti.some((item) => item.id === odprtiRecept.id)} onClick={() => preklopiPriljubljeni(odprtiRecept)}>
                 {priljubljeniRecepti.some((item) => item.id === odprtiRecept.id) ? "♥ Shranjeno med priljubljene" : "♡ Shrani med priljubljene"}
@@ -826,33 +772,6 @@ function App() {
               {razdeliKorake(odprtiRecept.navodila).map((korak, index) => <li key={`korak-${index}`}>{korak}</li>)}
             </ol>
           </div>
-          <section className="razdelek-podrobnosti razdelek-komentarji">
-            <div className="komentarji-glava"><div><p className="oznaka">MNENJA KUHARJEV</p><h3>Komentarji in ocene</h3></div><span>{komentarji.length}</span></div>
-            {obvestilo && <p className="auth-uspeh" role="status">{obvestilo}</p>}
-            {napaka && <p className="napaka" role="alert">{napaka}</p>}
-            {uporabnik ? (
-              <form className="komentar-obrazec" onSubmit={shraniKomentar}>
-                <label>Ocena
-                  <select value={ocenaKomentarja} onChange={(event) => setOcenaKomentarja(event.target.value)}>
-                    <option value="5">★★★★★ — Odlično</option><option value="4">★★★★☆ — Zelo dobro</option><option value="3">★★★☆☆ — Dobro</option><option value="2">★★☆☆☆ — Zadovoljivo</option><option value="1">★☆☆☆☆ — Slabo</option>
-                  </select>
-                </label>
-                <label>Tvoj komentar
-                  <textarea value={vsebinaKomentarja} onChange={(event) => setVsebinaKomentarja(event.target.value)} maxLength={1500} rows={4} placeholder="Kako ti je recept uspel?" required />
-                </label>
-                <button className="glavni-gumb" type="submit">Objavi komentar</button>
-              </form>
-            ) : <p className="komentar-prijava">Za oceno ali komentar se <button type="button" onClick={() => setPrijavnoOknoOdprto(true)}>prijavi</button>.</p>}
-            <div className="seznam-komentarjev">
-              {komentarji.length === 0 ? <p className="prazno">Za ta recept še ni komentarjev. Bodi prvi!</p> : komentarji.map((komentar) => (
-                <article className="komentar-kartica" key={komentar.id}>
-                  <div className="komentar-meta"><div><strong>{komentar.avtorIme}</strong><span className="komentar-zvezdice" aria-label={`Ocena ${komentar.ocena} od 5`}>{"★".repeat(komentar.ocena)}{"☆".repeat(5 - komentar.ocena)}</span></div><time dateTime={komentar.ustvarjeno}>{new Date(komentar.ustvarjeno).toLocaleDateString("sl-SI")}</time></div>
-                  <p>{komentar.vsebina}</p>
-                  {uporabnik && komentar.avtorId === uporabnik.id && <button className="komentar-izbrisi" type="button" onClick={() => izbrisiKomentar(komentar.id)}>Izbriši komentar</button>}
-                </article>
-              ))}
-            </div>
-          </section>
           <div className="gumbi gumbi-kartice">
             <button className="stranski-gumb" type="button" onClick={() => zacniUrejanje(odprtiRecept)}>Uredi</button>
             <button className="brisanje-gumb" type="button" onClick={async () => { if (await izbrisiRecept(odprtiRecept.id)) setOdprtiRecept(null); }}>Izbriši</button>
@@ -865,7 +784,7 @@ function App() {
             <div className="uvodna-vsebina">
               <p className="oznaka">DOBRODOŠLI V MOJI KUHINJI</p>
               <h1>Recepti, ki dišijo po domu.</h1>
-              <p>Odkrij nove ideje za vsak dan, shrani svoje najljubše in deli jedi, ki jih rad pripravljaš.</p>
+              <p>Odkrij nove ideje za vsak dan in shrani svoje najljubše recepte.</p>
               <div className="uvodna-gumbi">
                 <button className="glavni-gumb" type="button" onClick={() => { setAktivnaStran("vsi"); window.scrollTo({ top: 0, behavior: "smooth" }); }}>Razišči recepte</button>
                 <button className="uvodna-povezava" type="button" onClick={odpriDodajanjeRecepta}>＋ Dodaj svoj recept</button>

@@ -23,14 +23,12 @@ public class ProfilController {
     private final UporabnikRepository uporabnikRepository;
     private final ReceptRepository receptRepository;
     private final PriljubljenReceptRepository priljubljenRepository;
-    private final KomentarRepository komentarRepository;
 
     public ProfilController(UporabnikRepository uporabnikRepository, ReceptRepository receptRepository,
-                            PriljubljenReceptRepository priljubljenRepository, KomentarRepository komentarRepository) {
+                            PriljubljenReceptRepository priljubljenRepository) {
         this.uporabnikRepository = uporabnikRepository;
         this.receptRepository = receptRepository;
         this.priljubljenRepository = priljubljenRepository;
-        this.komentarRepository = komentarRepository;
     }
 
     @GetMapping("/moji-recepti")
@@ -81,10 +79,8 @@ public class ProfilController {
 
         Long uporabnikId = uporabnik.getId();
         List<Recept> mojiRecepti = receptRepository.findByAvtor_IdOrderByIdDesc(uporabnikId);
-        komentarRepository.deleteByAvtor_Id(uporabnikId);
         priljubljenRepository.deleteByUporabnik_Id(uporabnikId);
         for (Recept recept : mojiRecepti) {
-            komentarRepository.deleteByRecept_Id(recept.getId());
             priljubljenRepository.deleteByRecept_Id(recept.getId());
         }
         receptRepository.deleteAll(mojiRecepti);

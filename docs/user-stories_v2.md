@@ -129,3 +129,157 @@ Kot uporabnica, ki si ogleduje recept, želim preklopiti med metričnimi in amer
 ## Povezani GitHub Issue
 
 - [Issue #8: Preklop med enotami](https://github.com/Lanci105/aplikacija-recepti/issues/8)
+
+---
+
+# US-03: Shranjevanje in pregled priljubljenih receptov
+
+**ID:** US-03
+**Odgovorni član:** Ivona Duraković Djordjević
+**Ocenjena zahtevnost naloge:** 3/5 (srednja)
+
+## Uporabniška zgodba
+
+Kot prijavljena uporabnica želim recepte dodajati med priljubljene in jih odstraniti iz seznama, da lahko hitro najdem recepte, ki jih želim pripraviti.
+
+## Sprejemni kriteriji
+
+### 1. Dodajanje recepta med priljubljene
+
+- **Given:** Uporabnica je prijavljena in recept še ni med njenimi priljubljenimi.
+- **When:** Pri receptu izbere »Shrani med priljubljene«.
+- **Then:** Recept se shrani za njen račun, prikaz gumba se posodobi in recept je viden v zavihku »Priljubljeni« profila.
+
+### 2. Odstranjevanje recepta
+
+- **Given:** Recept je med priljubljenimi prijavljene uporabnice.
+- **When:** Izbere »Odstrani iz priljubljenih«.
+- **Then:** Recept se odstrani iz njenega seznama, ne izbriše pa se iz skupne zbirke receptov.
+
+### 3. Poskus brez prijave
+
+- **Given:** Obiskovalka ni prijavljena.
+- **When:** Poskuša dodati recept med priljubljene ali odpreti seznam priljubljenih.
+- **Then:** Strežnik vrne HTTP 401, aplikacija pa uporabnici prikaže poziv k prijavi oziroma napako nalaganja; priljubljeni recepti se ne spremenijo.
+
+### 4. Neveljaven oziroma že shranjen recept
+
+- **Given:** Uporabnica je prijavljena.
+- **When:** Dvakrat pošlje zahtevo za shranjevanje istega recepta ali poda ID neobstoječega recepta.
+- **Then:** Podvojena povezava se ne ustvari; za neobstoječi recept API vrne HTTP 404.
+
+## Podrobnosti implementacije
+
+- Povezovalna entiteta `PriljubljenRecept` poveže uporabnika in recept; kombinacija uporabnika in recepta je enolična.
+- `ProfilController` ponuja pridobitev seznama ter dodajanje in odstranjevanje (`GET /api/profil/priljubljeni`, `POST` in `DELETE /api/profil/priljubljeni/{receptId}`).
+- Identiteta uporabnice se pridobi iz seje na strežniku; endpointi ne sprejemajo ID-ja uporabnika od odjemalca.
+- React prikaže stanje priljubljenosti na karticah in v podrobnostih ter omogoča ogled in odstranjevanje v profilu.
+
+## Povezani GitHub Issue
+
+- Za ustvariti v repozitoriju `Lanci105/aplikacija-recepti` (naslov: **Shranjevanje in pregled priljubljenih receptov**).
+
+---
+
+# US-04: Urejanje uporabniškega profila
+
+**ID:** US-04
+**Odgovorni član:** Ivona Duraković Djordjević
+**Ocenjena zahtevnost naloge:** 3/5 (srednja)
+
+## Uporabniška zgodba
+
+Kot prijavljena uporabnica želim spremeniti prikazno uporabniško ime in e-poštni naslov ter po želji geslo, da so podatki mojega računa posodobljeni.
+
+## Sprejemni kriteriji
+
+### 1. Uspešna sprememba podatkov
+
+- **Given:** Uporabnica je prijavljena in vnese veljavno uporabniško ime ter veljaven e-poštni naslov.
+- **When:** Shrani spremembe profila.
+- **Then:** API shrani podatke, vrne posodobljene javne podatke uporabnice, vmesnik pa prikaže novo ime in e-poštni naslov.
+
+### 2. Neveljavno uporabniško ime ali e-pošta
+
+- **Given:** Uporabnica je prijavljena.
+- **When:** Pusti ime ali e-pošto prazno oziroma vnese neveljaven e-poštni naslov.
+- **Then:** Spremembe se ne shranijo in vmesnik prikaže razumljivo napako.
+
+### 3. E-poštni naslov je že zaseden
+
+- **Given:** Vnese e-poštni naslov, ki pripada drugemu računu.
+- **When:** Shrani profil.
+- **Then:** Strežnik zavrne spremembo in uporabnica prejme napako; obstoječi podatki ostanejo nespremenjeni.
+
+### 4. Sprememba gesla
+
+- **Given:** Uporabnica želi spremeniti geslo.
+- **When:** Vnese pravilno trenutno geslo in novo geslo z vsaj 8 znaki.
+- **Then:** Strežnik shrani novo zgoščeno geslo.
+- **And:** Če je trenutno geslo napačno ali je novo geslo prekratko, strežnik spremembo zavrne in staro geslo ostane veljavno.
+
+### 5. Poskus brez prijave
+
+- **Given:** Zahteva nima veljavne uporabniške seje.
+- **When:** Pošlje zahtevo za spremembo profila.
+- **Then:** API vrne HTTP 401 in podatki računa se ne spremenijo.
+
+## Podrobnosti implementacije
+
+- Modal `ProfileModal` omogoča spremembo imena, e-pošte in neobvezno spremembo gesla.
+- `PUT /api/auth/jaz` posodobi profil trenutne seje; strežnik validira obvezna polja, obliko e-pošte in dolžino gesla.
+- E-poštni naslov se normalizira in mora ostati enoličen. Geslo se shrani kot BCrypt zgoščena vrednost.
+- Ob uspehu frontend posodobi podatke prijavljene uporabnice; ob napaki prikaže sporočilo API-ja.
+
+## Povezani GitHub Issue
+
+- Za ustvariti v repozitoriju `Lanci105/aplikacija-recepti` (naslov: **Urejanje uporabniškega profila**).
+
+---
+
+# US-05: Brisanje uporabniškega profila
+
+**ID:** US-05
+**Odgovorni član:** Ivona Duraković Djordjević
+**Ocenjena zahtevnost naloge:** 4/5 (zahtevna)
+
+## Uporabniška zgodba
+
+Kot prijavljena uporabnica želim trajno izbrisati svoj profil, da lahko odstranim svoj račun in z njim povezane osebne vsebine.
+
+## Sprejemni kriteriji
+
+### 1. Potrjeno brisanje računa
+
+- **Given:** Uporabnica je prijavljena in izbere »Izbriši profil«.
+- **When:** Potrdi opozorilo o trajnem brisanju.
+- **Then:** Račun se izbriše skupaj z njenimi recepti in povezavami do priljubljenih receptov; seja se zaključi, uporabnica pa se vrne v neprijavljeni pogled.
+
+### 2. Preklic brisanja
+
+- **Given:** Uporabnica izbere »Izbriši profil«.
+- **When:** V potrditvenem oknu izbere preklic.
+- **Then:** Račun in z njim povezani podatki ostanejo nespremenjeni.
+
+### 3. Brisanje brez prijave
+
+- **Given:** Zahteva nima veljavne uporabniške seje.
+- **When:** Pokliče endpoint za brisanje profila.
+- **Then:** API vrne HTTP 401 in noben račun ali vsebina se ne izbriše.
+
+### 4. Napaka med brisanjem
+
+- **Given:** Brisanje povezane vsebine ali računa ne uspe.
+- **When:** Strežnik obdela zahtevo za brisanje.
+- **Then:** Transakcija se razveljavi, uporabnica prejme napako, ne ostane pa delno izbrisan račun.
+
+## Podrobnosti implementacije
+
+- `DELETE /api/profil/racun` je dostopen samo uporabnici z veljavno sejo.
+- Backend v transakciji izbriše njene priljubljene povezave, priljubljene povezave na njenih receptih, njene recepte in nazadnje račun.
+- Po uspešnem brisanju se seja invalidira. Napaka med transakcijo prepreči delno brisanje.
+- `ProfileModal` pred klicem endpointa zahteva izrecno potrditev in po uspehu frontend odjavi uporabnico ter zapre profil.
+
+## Povezani GitHub Issue
+
+- Za ustvariti v repozitoriju `Lanci105/aplikacija-recepti` (naslov: **Brisanje uporabniškega profila**).

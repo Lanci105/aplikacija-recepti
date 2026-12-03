@@ -31,11 +31,13 @@ public class ReceptController {
     private static final String SESSION_USER_ID = "uporabnikId";
 
     private final ReceptRepository receptRepository; //polje final za to da je vedno isti repozitorij
+    private final KomentarRepository komentarRepository;
     private final UporabnikRepository uporabnikRepository;
     private final PriljubljenReceptRepository priljubljenRepository;
 
-    public ReceptController(ReceptRepository receptRepository, UporabnikRepository uporabnikRepository, PriljubljenReceptRepository priljubljenRepository) {
+    public ReceptController(ReceptRepository receptRepository, KomentarRepository komentarRepository, UporabnikRepository uporabnikRepository, PriljubljenReceptRepository priljubljenRepository) {
         this.receptRepository = receptRepository;
+        this.komentarRepository = komentarRepository;
         this.uporabnikRepository = uporabnikRepository;
         this.priljubljenRepository = priljubljenRepository;
     }
@@ -108,6 +110,7 @@ public class ReceptController {
             return ResponseEntity.notFound().build();
         }
 
+        komentarRepository.deleteByRecept_Id(id);
         priljubljenRepository.deleteByRecept_Id(id);
         receptRepository.deleteById(id);
         return ResponseEntity.noContent().build();

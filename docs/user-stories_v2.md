@@ -283,3 +283,100 @@ Kot prijavljena uporabnica želim trajno izbrisati svoj profil, da lahko odstran
 ## Povezani GitHub Issue
 
 - Za ustvariti v repozitoriju `Lanci105/aplikacija-recepti` (naslov: **Brisanje uporabniškega profila**).
+
+---
+
+# US-06: Dodajanje in brisanje komentarja
+
+**ID:** US-06
+**Odgovorni član:** Ivona Duraković Djordjević
+**Ocenjena zahtevnost naloge:** 3/5 (srednja)
+
+## Uporabniška zgodba
+
+Kot prijavljena uporabnica želim dodati komentar k receptu in po potrebi izbrisati svoj komentar, da lahko delim svoje izkušnje in popravim lastno objavo.
+
+## Sprejemni kriteriji
+
+### 1. Uspešna objava komentarja
+
+- **Given:** Uporabnica je prijavljena in si ogleduje recept.
+- **When:** Vnese komentar z besedilom in izbere »Objavi komentar«.
+- **Then:** Sistem komentar shrani ter ga prikaže pri receptu z imenom avtorice in datumom objave.
+
+### 2. Prazno ali predolgo besedilo
+
+- **Given:** Uporabnica je odprla obrazec za komentar.
+- **When:** Odda prazen komentar ali besedilo, daljše od 1500 znakov.
+- **Then:** Sistem komentarja ne shrani in prikaže ustrezno napako.
+
+### 3. Uspešen izbris lastnega komentarja
+
+- **Given:** Prijavljena uporabnica je avtorica prikazanega komentarja.
+- **When:** Izbere »Izbriši komentar« in potrdi izbris.
+- **Then:** Sistem komentar izbriše in ga odstrani s seznama pri receptu.
+
+### 4. Poskus izbrisa tujega komentarja
+
+- **Given:** Prijavljena uporabnica ni avtorica komentarja.
+- **When:** Poskusi izbrisati ta komentar.
+- **Then:** Sistem izbrisa ne dovoli in komentar ostane prikazan.
+
+## Podrobnosti implementacije
+
+- Entiteta `Komentar` vsebuje besedilo, oceno, avtorja, recept in čas objave.
+- API omogoča branje komentarjev, njihovo dodajanje za prijavljenega uporabnika in brisanje samo lastnega komentarja.
+- Obrazec in seznam komentarjev sta na strani podrobnosti recepta.
+- Pri brisanju recepta ali uporabniškega profila se odstranijo tudi pripadajoči komentarji.
+
+## Povezani GitHub Issue
+
+- [Issue #5: Dodajanje in brisanje komentarja](https://github.com/Lanci105/aplikacija-recepti/issues/5)
+
+---
+
+# US-07: Ocenjevanje recepta
+
+**ID:** US-07
+**Odgovorni član:** Ivona Duraković Djordjević
+**Ocenjena zahtevnost naloge:** 2/5 (lahka)
+
+## Uporabniška zgodba
+
+Kot prijavljena uporabnica želim oceniti recept z lestvico od 1 do 5 zvezdic, da lahko izrazim svoje mnenje in pomagam drugim pri izbiri jedi.
+
+## Sprejemni kriteriji
+
+### 1. Uspešna ocena
+
+- **Given:** Uporabnica je prijavljena in si ogleduje recept.
+- **When:** Izbere oceno od 1 do 5 zvezdic in objavi komentar.
+- **Then:** Sistem shrani oceno skupaj s komentarjem in jo prikaže ob komentarju.
+
+### 2. Neveljavna ocena
+
+- **Given:** Uporabnica oddaja oceno recepta.
+- **When:** Vnese oceno, nižjo od 1 ali višjo od 5.
+- **Then:** Sistem zavrne vnos in ocene ne shrani.
+
+### 3. Prikaz povprečne ocene
+
+- **Given:** Recept ima vsaj eno oceno.
+- **When:** Uporabnica odpre podrobnosti recepta.
+- **Then:** Sistem prikaže povprečje ocen in število ocen.
+
+### 4. Ocenjevanje brez prijave
+
+- **Given:** Obiskovalka ni prijavljena.
+- **When:** Poskusi oddati oceno.
+- **Then:** Sistem ji ponudi prijavo in ocene ne shrani.
+
+## Podrobnosti implementacije
+
+- Ocena je celo število od 1 do 5 in je shranjena skupaj s komentarjem.
+- Backend zavrne oceno zunaj dovoljenega razpona.
+- Frontend prikaže zvezdice pri komentarju ter povprečno oceno in število ocen pri receptu.
+
+## Povezani GitHub Issue
+
+- [Issue #6: Ocenjevanje recepta](https://github.com/Lanci105/aplikacija-recepti/issues/6)

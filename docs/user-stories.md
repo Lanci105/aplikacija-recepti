@@ -210,3 +210,112 @@ Kot prijavljena uporabnica želim urediti ime in e-poštni naslov svojega profil
 
 ### Povezani GitHub Issue
 - [Issue #4: Urejanje uporabniškega profila](https://github.com/Lanci105/aplikacija-recepti/issues/4)
+
+---
+
+# US-05: Dodajanje in brisanje komentarja
+
+**ID:** US-05
+**Odgovorni član:** Ivona Duraković Djordjević
+
+## Uporabniška zgodba
+
+Kot prijavljen uporabnik želim dodati komentar k receptu in po potrebi izbrisati svoj komentar, da lahko delim svoje izkušnje in popravim lastno objavo.
+
+## Sprejemni kriteriji (Acceptance Criteria)
+
+### 1. Uspešna objava komentarja
+
+- **Given:** Uporabnik je prijavljena in si ogleduje recept.
+- **When:** Vnese komentar z besedilom in ga objavi.
+- **Then:** Sistem shrani komentar ter ga prikaže pri receptu z imenom avtorice in datumom objave.
+
+### 2. Prazno ali predolgo besedilo
+
+- **Given:** Uporabnik je odprl obrazec za komentar.
+- **When:** Odda prazen komentar ali besedilo, daljše od 1500 znakov.
+- **Then:** Sistem komentarja ne shrani in prikaže ustrezno napako.
+
+### 3. Uspešen izbris lastnega komentarja
+
+- **Given:** Prijavljen uporabnik je avtor prikazanega komentarja.
+- **When:** Izbere »Izbriši komentar« in potrdi izbris.
+- **Then:** Sistem izbriše komentar in ga odstrani s seznama pri receptu.
+
+### 4. Poskus izbrisa tujega komentarja
+
+- **Given:** Prijavljena uporabnica ni avtorica komentarja.
+- **When:** Poskusi izbrisati ta komentar.
+- **Then:** Sistem izbrisa ne dovoli in komentar ostane prikazan.
+
+## Podrobnosti implementacije
+
+- Komentar vsebuje besedilo, avtorja, recept in čas objave.
+- Za dodajanje in brisanje komentarja mora biti uporabnik prijavljen.
+- Obrazec in seznam komentarjev sta na strani podrobnosti recepta.
+- Backend preveri, da je uporabnik ob brisanju avtor komentarja.
+- Pri brisanju recepta se odstranijo tudi njegovi komentarji.
+
+## GitHub – nalogi
+
+| ID | Naziv naloge | Opis | Odgovorni |
+|---|---|---|---|
+| TASK-09 | Obrazec in prikaz komentarjev | Dodajanje komentarja na strani recepta ter prikaz avtorja, datuma in besedila. | Ivona Duraković Djordjević |
+| TASK-10 | Brisanje lastnega komentarja | Omogočanje izbrisa komentarja avtorju ter zavrnitev izbrisa komentarjev drugih uporabnikov. | Ivona Duraković Djordjević |
+
+### Povezani GitHub Issue
+- [Issue #5: Dodajanje in brisanje komentarja](https://github.com/Lanci105/aplikacija-recepti/issues/5)
+
+---
+
+# US-06: Ocenjevanje recepta
+
+**ID:** US-06
+**Odgovorni član:** Ivona Duraković Djordjević
+
+## Uporabniška zgodba
+
+Kot prijavljen uporabnik želim oceniti recept z lestvico od 1 do 5 zvezdic, kjer je 1 najnižja in 5 najvišja ocena, da lahko izrazim svoje mnenje in pomagam drugim pri izbiri jedi.
+
+## Sprejemni kriteriji (Acceptance Criteria)
+
+### 1. Uspešna ocena
+
+- **Given:** Uporabnik je prijavljen in si ogleduje recept.
+- **When:** Izbere oceno od 1 do 5 zvezdic (1 je najnižja, 5 najvišja) in objavi obrazec.
+- **Then:** Sistem shrani oceno in jo prikaže ob njegovem komentarju.
+
+### 2. Neveljavna ocena
+
+- **Given:** Uporabnik oddaja oceno recepta.
+- **When:** Vnese oceno, nižjo od 1 ali višjo od 5.
+- **Then:** Sistem zavrne vnos in ne shrani ocene.
+
+### 3. Prikaz povprečne ocene
+
+- **Given:** Receptu je bila oddana vsaj ena ocena.
+- **When:** Uporabnik odpre podrobnosti recepta.
+- **Then:** Sistem prikaže povprečje ocen in število oddanih ocen.
+
+### 4. Ocena brez prijave
+
+- **Given:** Obiskovalec ni prijavljen in si ogleduje recept.
+- **When:** Želi oddati oceno.
+- **Then:** Sistem mu ponudi prijavo in ocene ne shrani.
+
+## Podrobnosti implementacije
+
+- Ocena je celo število od 1 do 5; 1 pomeni najnižjo, 5 pa najvišjo oceno. Shranjena je skupaj s komentarjem uporabnika.
+- Backend zavrne oceno izven dovoljenega razpona.
+- Frontend prikaže izbrane zvezdice pri vsakem komentarju ter izračunano povprečje in število ocen.
+- Povprečje se izračuna iz ocen trenutno prikazanih komentarjev.
+
+## GitHub – nalogi
+
+| ID | Naziv naloge | Opis | Odgovorni |
+|---|---|---|---|
+| TASK-11 | Izbira ocene | Dodajanje izbire ocene od 1 do 5 v obrazec za komentar in prikaz zvezdic. | Ivona Duraković Djordjević |
+| TASK-12 | Preverjanje in prikaz povprečja | Preverjanje dovoljenega razpona ocene ter prikaz povprečne ocene in števila ocen pri receptu. | Ivona Duraković Djordjević |
+
+### Povezani GitHub Issue
+- [Issue #6: Ocenjevanje recepta](https://github.com/Lanci105/aplikacija-recepti/issues/6)

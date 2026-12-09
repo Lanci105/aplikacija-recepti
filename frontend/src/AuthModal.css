@@ -64,6 +64,11 @@
 .auth-napaka, .auth-uspeh { margin: 0 0 15px; padding: 11px 13px; border-radius: 10px; font-size: 0.86rem; line-height: 1.5; }
 .auth-napaka { background: #fff1ed; color: #a54836; }
 .auth-uspeh { background: #edf5eb; color: #426b4c; }
+.profil-brisanje { margin-top: 26px; padding-top: 20px; border-top: 1px solid #ecefe9; }
+.profil-brisanje p { margin: 0 0 10px; color: #849086; font-size: 0.8rem; line-height: 1.5; }
+.profil-brisanje-gumb { min-height: 40px; padding: 8px 14px; border: 1px solid #e8c2bd; border-radius: 999px; background: #fff4f1; color: #a54836; font-size: 0.85rem; font-weight: 700; }
+.profil-brisanje-gumb:hover { transform: none; background: #ffe9e4; }
+.profil-brisanje-gumb:disabled { cursor: wait; opacity: 0.65; }
 
 @media (max-width: 520px) {
   .auth-ozadje { align-items: start; padding: 14px; }

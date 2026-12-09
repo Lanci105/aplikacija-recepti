@@ -302,7 +302,7 @@ Iskanje po imenu ter filtri po času priprave, kategoriji in vrsti obroka so na 
 Komentarje in ocene lahko dodajo prijavljeni uporabniki. Prijavljeni uporabnik lahko izbriše svoj komentar. Profil lahko ureja samo njegov lastnik.
 
 ## Diagram primerov uporabe
-![Diagram primerov uporabe](backend/Slike/diagram.png)
+![Diagram primerov uporabe](backend/Slike/APLIKACIJAZARECEPTE.drawio.png)
 
 
 ## Razredni diagram

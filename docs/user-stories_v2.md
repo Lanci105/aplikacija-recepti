@@ -129,3 +129,54 @@ Kot uporabnica, ki si ogleduje recept, želim preklopiti med metričnimi in amer
 ## Povezani GitHub Issue
 
 - [Issue #8: Preklop med enotami](https://github.com/Lanci105/aplikacija-recepti/issues/8)
+
+---
+
+# US-03: Shranjevanje in pregled priljubljenih receptov
+
+**ID:** US-03
+**Odgovorni član:** Ivona Duraković Djordjević
+**Ocenjena zahtevnost naloge:** 3/5 (srednja)
+
+## Uporabniška zgodba
+
+Kot prijavljena uporabnica želim recepte dodajati med priljubljene in jih odstraniti iz seznama, da lahko hitro najdem recepte, ki jih želim pripraviti.
+
+## Sprejemni kriteriji
+
+### 1. Dodajanje recepta med priljubljene
+
+- **Given:** Uporabnica je prijavljena in recept še ni med njenimi priljubljenimi.
+- **When:** Pri receptu izbere »Shrani med priljubljene«.
+- **Then:** Recept se shrani za njen račun, prikaz gumba se posodobi in recept je viden v zavihku »Priljubljeni« profila.
+
+### 2. Odstranjevanje recepta
+
+- **Given:** Recept je med priljubljenimi prijavljene uporabnice.
+- **When:** Izbere »Odstrani iz priljubljenih«.
+- **Then:** Recept se odstrani iz njenega seznama, ne izbriše pa se iz skupne zbirke receptov.
+
+### 3. Poskus brez prijave
+
+- **Given:** Obiskovalka ni prijavljena.
+- **When:** Poskuša dodati recept med priljubljene ali odpreti seznam priljubljenih.
+- **Then:** Strežnik vrne HTTP 401, aplikacija pa uporabnici prikaže poziv k prijavi oziroma napako nalaganja; priljubljeni recepti se ne spremenijo.
+
+### 4. Neveljaven oziroma že shranjen recept
+
+- **Given:** Uporabnica je prijavljena.
+- **When:** Dvakrat pošlje zahtevo za shranjevanje istega recepta ali poda ID neobstoječega recepta.
+- **Then:** Podvojena povezava se ne ustvari; za neobstoječi recept API vrne HTTP 404.
+
+## Podrobnosti implementacije
+
+- Povezovalna entiteta `PriljubljenRecept` poveže uporabnika in recept; kombinacija uporabnika in recepta je enolična.
+- `ProfilController` ponuja pridobitev seznama ter dodajanje in odstranjevanje (`GET /api/profil/priljubljeni`, `POST` in `DELETE /api/profil/priljubljeni/{receptId}`).
+- Identiteta uporabnice se pridobi iz seje na strežniku; endpointi ne sprejemajo ID-ja uporabnika od odjemalca.
+- React prikaže stanje priljubljenosti na karticah in v podrobnostih ter omogoča ogled in odstranjevanje v profilu.
+
+## Povezani GitHub Issue
+
+- Za ustvariti v repozitoriju `Lanci105/aplikacija-recepti` (naslov: **Shranjevanje in pregled priljubljenih receptov**).
+
+---

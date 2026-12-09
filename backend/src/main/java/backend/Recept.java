@@ -5,6 +5,11 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.validation.constraints.Size;
 
 @Entity //razred označimo kot entiteto da ga lahko shrnaimo v zbirko
@@ -30,6 +35,11 @@ public class Recept {
     private String zahtevnost;
     private String kategorije;
     private String vrstaObroka;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "avtor_id")
+    @JsonIgnore
+    private Uporabnik avtor;
 
     public Recept() {
     }
@@ -117,4 +127,9 @@ public class Recept {
     public void setVrstaObroka(String vrstaObroka) {
         this.vrstaObroka = vrstaObroka;
     }
+
+    public void setAvtor(Uporabnik avtor) { this.avtor = avtor; }
+
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
+    public Long getAvtorId() { return avtor == null ? null : avtor.getId(); }
 }

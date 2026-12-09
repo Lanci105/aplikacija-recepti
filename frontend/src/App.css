@@ -530,6 +530,32 @@ button:hover { transform: translateY(-1px); }
 .profil-identiteta { min-width: 0; flex: 1; }
 .profil-identiteta h2 { margin: 0; color: #2c4733; font-family: Georgia, "Times New Roman", serif; font-size: 1.45rem; }
 .profil-identiteta p { margin: 6px 0 0; color: #718075; overflow-wrap: anywhere; }
+.profilni-zavihki { display: flex; gap: 8px; margin: 30px 0 18px; border-bottom: 1px solid #e3e9df; }
+.profilni-zavihki button { display: flex; align-items: center; gap: 9px; min-height: 48px; padding: 0 16px; border-radius: 10px 10px 0 0; background: transparent; color: #718075; }
+.profilni-zavihki button:hover { transform: none; background: #f4f7f1; }
+.profilni-zavihki button.izbran { border-bottom: 3px solid #426b4c; color: #34583d; font-weight: 750; }
+.profilni-zavihki button span { display: grid; min-width: 24px; height: 24px; place-items: center; border-radius: 999px; background: #edf2e9; font-size: 0.78rem; }
+.profilni-recepti { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.profilni-recept { display: flex; min-width: 0; flex-direction: row; align-items: center; justify-content: space-between; gap: 12px; min-height: 112px; padding: 12px; }
+.profilni-recept-odpri { display: flex; min-width: 0; flex: 1; align-items: center; gap: 14px; padding: 0; border: 0; background: transparent; color: #344a39; text-align: left; }
+.profilni-recept-odpri:hover { transform: none; }
+.profilni-recept-odpri > span:last-child { display: grid; min-width: 0; gap: 7px; }
+.profilni-recept-odpri strong { overflow: hidden; color: #2c4733; text-overflow: ellipsis; white-space: nowrap; }
+.profilni-recept-odpri small { color: #718075; }
+.profilni-recept-slika { display: grid; width: 82px; height: 78px; flex: 0 0 82px; place-items: center; overflow: hidden; border-radius: 10px; background: #edf2e9; color: #789079; font-size: 1.7rem; }
+.profilni-recept-slika img { width: 100%; height: 100%; object-fit: cover; }
+.profilni-recept-gumbi { flex: 0 0 auto; }
+.profilni-recept-gumbi button { min-height: 38px; padding: 8px 12px; font-size: 0.82rem; }
+.profil-prazno { margin-top: 18px; }
+.profil-prazno h2 { margin: 0 0 8px; color: #2c4733; font-family: Georgia, "Times New Roman", serif; font-weight: 500; }
+.profil-prazno p { margin: 0 0 16px; }
+.profil-prazno small { display: block; margin-top: 14px; color: #849086; }
+.srcek-gumb { min-height: 42px; padding: 9px 15px; border: 1px solid #dce6d9; border-radius: 999px; background: #fff; color: #426b4c; font-weight: 700; }
+.srcek-gumb:hover { transform: translateY(-1px); border-color: #b8c9b5; background: #f7faf5; }
+.srcek-gumb.shranjen { border-color: #e8c2bd; background: #fff4f1; color: #b45449; }
+.recept-kartica { position: relative; }
+.srcek-kartica { position: absolute; z-index: 2; top: 28px; right: 28px; display: grid; width: 42px; min-height: 42px; place-items: center; padding: 0; border-radius: 50%; font-size: 1.35rem; }
+.stran-vsi .srcek-kartica { top: 22px; right: 22px; }
 
 .napaka { border-radius: 10px; background: #fff1ed; color: #a54836; padding: 12px 14px; }
 
@@ -577,6 +603,11 @@ button:hover { transform: translateY(-1px); }
   .profil-podatki { align-items: flex-start; flex-wrap: wrap; }
   .profil-identiteta { align-self: center; }
   .profil-podatki > button { width: 100%; }
+  .profilni-recepti { grid-template-columns: 1fr; }
+  .profilni-recept { align-items: flex-start; flex-direction: column; }
+  .profilni-recept-gumbi { width: 100%; }
+  .profilni-recept-gumbi button { width: 100%; }
+  .srcek-kartica { top: 28px; right: 28px; }
 }
 .iskalnik-receptov {
   width: 100%;

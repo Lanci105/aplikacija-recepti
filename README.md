@@ -15,6 +15,7 @@ Ivona Duraković Djordjević, Lana Horvat, Nejc Urisek
 - [Predpogoji](#predpogoji)
 - [Namestitev in zagon](#namestitev-in-zagon)
 - [REST API in Swagger](#rest-api-in-swagger)
+- [Unit testiranje](#unit-testiranje)
 - [Navodila za razvijalce](#navodila-za-razvijalce)
 - [Standardi kodiranja](#standardi-kodiranja)
 
@@ -108,7 +109,14 @@ Aplikacija_recepti/
 │   │   │   └── SpletnaKonfiguracija.java # CORS in uporaba seje iz frontenda
 │   │   ├── main/resources/
 │   │   │   └── application.properties    # Povezava z bazo in nastavitve backenda
-│   │   └── test/java/backend/            # Samodejni testi
+│   │   ├── test/java/backend/
+│   │   │   ├── AuthControllerTest.java   # Unit testi registracije in prijave
+│   │   │   ├── ReceptControllerTest.java # Unit testi za recepte
+│   │   │   └── BackendApplicationTests.java # Preveri zagon Spring Boot aplikacije
+│   │   └── test/resources/
+│   │       ├── application.properties    # Začasna H2 baza za teste
+│   │       └── mockito-extensions/
+│   │           └── org.mockito.plugins.MockMaker # Nastavitev Mockito za teste
 │   ├── .mvn/wrapper/                     # Nastavitve Maven Wrapperja
 │   ├── mvnw, mvnw.cmd                    # Zagon Maven Wrapperja za macOS/Linux in Windows
 │   ├── pom.xml                           # Odvisnosti in nastavitve Maven projekta
@@ -130,6 +138,8 @@ Aplikacija_recepti/
 │   ├── package-lock.json                 # Zaklenjene različice npm paketov
 │   └── vite.config.js                     # Nastavitve Vite razvojnega strežnika
 ├── .gitignore                            # Datoteke, ki ne sodijo v Git
+├── testiranje/
+│   └── porocilo_testiranja.md            # Opis testov, odgovornosti in rezultati
 └── README.md                             # Opis projekta, tehnologij in navodila
 ```
 
@@ -241,6 +251,20 @@ Ko backend teče, odpri [Swagger UI](http://localhost:8081/swagger-ui/index.html
 | `POST` | `/api/auth/odjava` | Odjavi uporabnika. |
 
 Gesla se shranjujejo kot BCrypt zgoščene vrednosti, ne kot navadno besedilo. Prijava uporablja strežniško sejo. Za osebne funkcije mora zahteva vključevati prijavno sejo. Uporabniških gesel ne shranjuj v dokumentacijo ali Git.
+
+## Unit testiranje
+
+V projektu je dodana nova mapa **`testiranje/`**, v kateri je [poročilo o testiranju](testiranje/porocilo_testiranja.md). Backend unit testi so v `backend/src/test/java/backend/`, poročilo pa opiše, kaj testi preverjajo, kdo je zanje odgovoren in kakšni so rezultati.
+
+Testi pokrivajo recepte ter registracijo in prijavo uporabnikov. Testi kontrolerjev uporabljajo Mockito, zato zanje ni potrebna povezava s PostgreSQL. Za preizkus zagona aplikacije se uporabi začasna H2 baza, ki je ločena od podatkovne baze projekta.
+
+Teste zaženeš iz mape `backend`:
+
+```sh
+./mvnw test
+```
+
+Poročilo z opisi testov, odgovornostmi in rezultati je v mapi [`testiranje`](testiranje/porocilo_testiranja.md).
 
 ## Navodila za razvijalce
 

@@ -36,5 +36,39 @@ Vsi štirje unit testi so bili uspešno izvedeni.
 Med končnim testiranjem ni bilo zaznanih napak v preverjanih funkcionalnostih.
 Končni rezultat Maven testiranja je bil `BUILD SUCCESS`.
 
+## 4. Testi – Lana Horvat
+Teste sem shranila v `backend/src/test/java/backend/AuthControllerTest.java`.
 
-# TEST PUSHANJA SAJ SE VSEBINA NE NALAGA
+**Pozitivna testa:**
+1. `registracijaUstvariUporabnikaInNeRazkrijeGesla()` – preverja uspešno registracijo, obrezovanje imena, poenotenje e-pošte in zgoščevanje gesla.
+2. `prijavaSPravilnimGeslomUstvariSejo()` – preverja uspešno prijavo in shranjevanje ID-ja uporabnika v sejo.
+
+**Negativna testa:**
+3. `registracijaZNeujemajocimaGeslomaVrneNapako()` – preverja, da se račun ne ustvari, če se gesli ne ujemata.
+4. `registracijaZObstojecimEmailomVrneKonflikt()` – preverja zavrnitev podvojenega e-poštnega naslova.
+
+Testi uporabljajo anotacije JUnit `@Test`, `@ExtendWith` ter Mockito anotacije `@Mock` in `@InjectMocks`. Nadomestni repozitorij prepreči dostop do prave baze pri testiranju kontrolerjev.
+
+## 5. Skupni rezultat zadnjega izvajanja - 8 testov 
+
+Testi so bili izvedeni iz mape `backend` z ukazom `./mvnw test`. Zadnji rezultat:
+
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 10.960 s -- in backend.ReceptControllerTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.809 s -- in backend.BackendApplicationTests
+[INFO] Running backend.AuthControllerTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.284 s -- in backend.AuthControllerTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  14.187 s
+[INFO] Finished at: 2026-12-09T19:08:25+01:00
+[INFO] ------------------------------------------------------------------------
+
+Skupaj je 9 testov: osem unit testov kontrolerjev (štirje za recepte in štirje za registracijo oziroma prijavo) ter en test zagona Spring Boot aplikacije.
+
+

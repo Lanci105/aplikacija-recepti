@@ -6,8 +6,8 @@
 1. `testPridobiVseRecepte()` – preverja uspešno pridobivanje vseh receptov iz podatkovne baze.
 2. `testPridobiEnegaObstojeciRecept()` – preverja uspešno pridobivanje posameznega obstoječega recepta.
 
-**Negativni testi:**
-3. `testPridobiEnegaNeobstojeciRecept()` – preverja, ali sistem pravilno vrne status 404, kadar iskani recept ne obstaja.
+**Negativni testi:**  
+3. `testPridobiEnegaNeobstojeciRecept()` – preverja, ali sistem pravilno vrne status 404, kadar iskani recept ne obstaja.  
 4. `testDodajReceptBrezPrijave()` – preverja, ali sistem zavrne dodajanje recepta, kadar uporabnik ni prijavljen.
 
 ## 2. Odgovornost za teste
@@ -21,15 +21,15 @@ Testi so izvedeni z ukazom `mvn test` ali `mvn clean test`.
 
 Rezultati testiranja:
 
-[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.922 s -- in backend.ReceptControllerTest
-[INFO]
-[INFO] Results:
-[INFO]
-[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0
-[INFO]
-[INFO] ------------------------------------------------------------------------
-[INFO] BUILD SUCCESS
-[INFO] ------------------------------------------------------------------------
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.922 s -- in backend.ReceptControllerTest  
+[INFO]  
+[INFO] Results:  
+[INFO]  
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0  
+[INFO]  
+[INFO] ------------------------------------------------------------------------  
+[INFO] BUILD SUCCESS  
+[INFO] ------------------------------------------------------------------------  
 [INFO] Total time:  17.976 s
 
 Vsi štirje unit testi so bili uspešno izvedeni.

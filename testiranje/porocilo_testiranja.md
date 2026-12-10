@@ -71,6 +71,25 @@ Testi so bili izvedeni iz mape `backend` z ukazom `./mvnw test`. Zadnji rezultat
 
 Na dan zadnjega izvajanja, pred dodajanjem Ivoninih testov, je bilo skupaj 9 testov: osem unit testov kontrolerjev (štirje za recepte in štirje za registracijo oziroma prijavo) ter en test zagona Spring Boot aplikacije.
 
+**Dodatni zagon testa aplikacije:** `BackendApplicationTests` je bil 10. 12. 2026 ponovno zagnan ločeno. Rezultat:
+
+```text
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.081 s -- in backend.BackendApplicationTests
+[INFO]
+[INFO] Results:
+[INFO]
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+[INFO]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time: 4.798 s
+[INFO] Finished at: 2026-12-10T12:41:44+01:00
+[INFO] ------------------------------------------------------------------------
+```
+
+Izpisana opozorila o dinamičnem nalaganju Java agenta niso preprečila uspešnega izvajanja testa.
+
 ## 6. Testi – Ivona Duraković Djordjević
 
 Teste sem shranila v `backend/src/test/java/backend/ProfilControllerTest.java`.

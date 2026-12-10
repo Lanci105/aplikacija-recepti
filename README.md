@@ -112,6 +112,7 @@ Aplikacija_recepti/
 │   │   ├── test/java/backend/
 │   │   │   ├── AuthControllerTest.java   # Unit testi registracije in prijave
 │   │   │   ├── ReceptControllerTest.java # Unit testi za recepte
+│   │   │   ├── ProfilControllerTest.java # Unit testi priljubljenih receptov in urejanja profila
 │   │   │   └── BackendApplicationTests.java # Preveri zagon Spring Boot aplikacije
 │   │   └── test/resources/
 │   │       ├── application.properties    # Začasna H2 baza za teste
@@ -256,7 +257,7 @@ Gesla se shranjujejo kot BCrypt zgoščene vrednosti, ne kot navadno besedilo. P
 
 V projektu je dodana nova mapa **`testiranje/`**, v kateri je [poročilo o testiranju](testiranje/porocilo_testiranja.md). Backend unit testi so v `backend/src/test/java/backend/`, poročilo pa opiše, kaj testi preverjajo, kdo je zanje odgovoren in kakšni so rezultati.
 
-Testi pokrivajo recepte ter registracijo in prijavo uporabnikov. Testi kontrolerjev uporabljajo Mockito, zato zanje ni potrebna povezava s PostgreSQL. Za preizkus zagona aplikacije se uporabi začasna H2 baza, ki je ločena od podatkovne baze projekta.
+Testi pokrivajo pridobivanje receptov, registracijo in prijavo uporabnikov, dodajanje priljubljenih receptov ter urejanje profila. Preverjajo uspešne in neuspešne primere: med drugim odgovor 404 za neobstoječ recept, zavrnitev neveljavnih podatkov in preprečitev shranjevanja ob napačnem trenutnem geslu. Testi kontrolerjev uporabljajo Mockito mocke namesto prave PostgreSQL baze. Test `BackendApplicationTests` preverja zagon Spring Boot aplikacije z začasno H2 bazo, ločeno od podatkovne baze projekta.
 
 Teste zaženeš iz mape `backend`:
 

@@ -69,6 +69,22 @@ Testi so bili izvedeni iz mape `backend` z ukazom `./mvnw test`. Zadnji rezultat
 [INFO] Finished at: 2026-12-09T19:08:25+01:00
 [INFO] ------------------------------------------------------------------------
 
-Skupaj je 9 testov: osem unit testov kontrolerjev (štirje za recepte in štirje za registracijo oziroma prijavo) ter en test zagona Spring Boot aplikacije.
+Na dan zadnjega izvajanja, pred dodajanjem Ivoninih testov, je bilo skupaj 9 testov: osem unit testov kontrolerjev (štirje za recepte in štirje za registracijo oziroma prijavo) ter en test zagona Spring Boot aplikacije.
+
+## 6. Testi – Ivona Duraković Djordjević
+
+Teste sem shranila v `backend/src/test/java/backend/ProfilControllerTest.java`.
+
+**Pozitivna testa:**
+1. `dodajMedPriljubljeneShraniObstojeciRecept()` – preverja, da prijavljen uporabnik lahko doda obstoječi recept med priljubljene in da se povezava shrani.
+2. `posodobiProfilNormaliziraImeInEmail()` – preverja uspešno urejanje profila, obrezovanje imena in poenotenje e-poštnega naslova v male črke.
+
+**Negativna testa:**
+3. `dodajMedPriljubljeneZavrneNeobstojeciRecept()` – preverja odgovor 404, če uporabnik poskuša dodati recept, ki ne obstaja, ter da se povezava ne shrani.
+4. `posodobiProfilZavrneSprememboGeslaObNapacnemTrenutnemGeslu()` – preverja, da napačno trenutno geslo zavrne spremembo in da uporabnikovi podatki niso shranjeni.
+
+Testni razred uporablja anotacije JUnit `@Test`, `@ExtendWith` ter Mockito anotaciji `@Mock` in `@InjectMocks`. Odvisnosti kontrolerjev in spletne seje so nadomeščene z nadomestnimi objekti Mockito.
+
+**Analiza uspešnosti:** prvi zagon `./mvnw -Dtest=ProfilControllerTest test` je izvedel vse štiri teste; dva sta uspela, dva pa sta se končala z napako Mockito `UnnecessaryStubbing`, ker sta imela pripravljeno neuporabljeno vrednost `getId()`. Ti dve nepotrebni pripravi sta bili odstranjeni. Pri ponovnem zagonu istega ukaza so bili vsi štirje testi uspešni: `Tests run: 4, Failures: 0, Errors: 0, Skipped: 0`, rezultat pa je bil `BUILD SUCCESS`. Prvi zagon je tako odkril odvečno pripravo v testih, ki je bila odstranjena. Napake v preverjanih funkcionalnostih niso bile odkrite. Zagnan je bil testni razred `ProfilControllerTest`, ne celoten nabor testov projekta.
 
 

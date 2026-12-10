@@ -83,8 +83,35 @@ Teste sem shranila v `backend/src/test/java/backend/ProfilControllerTest.java`.
 3. `dodajMedPriljubljeneZavrneNeobstojeciRecept()` – preverja odgovor 404, če uporabnik poskuša dodati recept, ki ne obstaja, ter da se povezava ne shrani.
 4. `posodobiProfilZavrneSprememboGeslaObNapacnemTrenutnemGeslu()` – preverja, da napačno trenutno geslo zavrne spremembo in da uporabnikovi podatki niso shranjeni.
 
-Testni razred uporablja anotacije JUnit `@Test`, `@ExtendWith` ter Mockito anotaciji `@Mock` in `@InjectMocks`. Odvisnosti kontrolerjev in spletne seje so nadomeščene z nadomestnimi objekti Mockito.
+## 7. Odgovornost za teste
 
-**Analiza uspešnosti:** prvi zagon `./mvnw -Dtest=ProfilControllerTest test` je izvedel vse štiri teste; dva sta uspela, dva pa sta se končala z napako Mockito `UnnecessaryStubbing`, ker sta imela pripravljeno neuporabljeno vrednost `getId()`. Ti dve nepotrebni pripravi sta bili odstranjeni. Pri ponovnem zagonu istega ukaza so bili vsi štirje testi uspešni: `Tests run: 4, Failures: 0, Errors: 0, Skipped: 0`, rezultat pa je bil `BUILD SUCCESS`. Prvi zagon je tako odkril odvečno pripravo v testih, ki je bila odstranjena. Napake v preverjanih funkcionalnostih niso bile odkrite. Zagnan je bil testni razred `ProfilControllerTest`, ne celoten nabor testov projekta.
+- Ime: Ivona Duraković Djordjević
+- Odgovornost: izdelava testov `dodajMedPriljubljeneShraniObstojeciRecept()`, `dodajMedPriljubljeneZavrneNeobstojeciRecept()`, `posodobiProfilNormaliziraImeInEmail()` in `posodobiProfilZavrneSprememboGeslaObNapacnemTrenutnemGeslu()`.
+
+Testi uporabljajo anotacije JUnit `@Test` in `@ExtendWith` ter Mockito anotaciji `@Mock` in `@InjectMocks`. Repozitoriji in spletna seja so nadomeščeni z mock objekti, zato testi kontrolerjev ne potrebujejo povezave s pravo podatkovno bazo.
+
+## 8. Rezultati in analiza uspešnosti – Ivona
+
+Testi so bili izvedeni iz mape `backend` z ukazom `./mvnw -Dtest=ProfilControllerTest test`. Zadnji rezultat:
+
+```text
+[INFO] Running backend.ProfilControllerTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.847 s -- in backend.ProfilControllerTest
+[INFO]
+[INFO] Results:
+[INFO]
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0
+[INFO]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  2.249 s
+[INFO] Finished at: 2026-12-10T10:40:13+01:00
+[INFO] ------------------------------------------------------------------------
+```
+
+Isti ukaz je bil uspešno zagnan dvakrat. Pri obeh zagonih je Mockito izpisal opozorilo o dinamičnem nalaganju Java agenta, vendar opozorilo ni preprečilo izvajanja testov.
+
+Pri prvem zagonu sta dva testa javila Mockito napako `UnnecessaryStubbing`, ker sta vsebovala nepotrebno pripravo metode `getId()`. Pripravi sta bili odstranjeni, nato so vsi štirje testi uspešno prestali ponovni zagon. Napak v preverjanih funkcionalnostih niso odkrili. Zagnan je bil samo razred `ProfilControllerTest`, ne celoten nabor testov projekta.
 
 

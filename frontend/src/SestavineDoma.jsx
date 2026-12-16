@@ -1,29 +1,9 @@
 import { useState } from "react";
 import "./SestavineDoma.css";
+import { poisciRecepte } from "./predlogiReceptov";
+import PredlogiReceptov from "./PredlogiReceptov";
 
-// Obrazec za vnos in urejanje seznama sestavin, ki jih ima uporabnik doma.
-// Pogoste oblike besed poenotimo za primerjavo sestavin.
-const oblike = {
-  moke: "moka", moko: "moka", mleka: "mleko", mleku: "mleko",
-  jajca: "jajce", jajci: "jajce", jajc: "jajce", jajce: "jajce",
-  sladkorja: "sladkor", soli: "sol", olja: "olje", masla: "maslo",
-  cebule: "cebula", cebulo: "cebula", paradiznika: "paradiznik",
-  paradizniki: "paradiznik", cesna: "cesen",
-};
-
-function imeSestavine(besedilo, prepoznajEnoto) {
-  let ime = String(besedilo || "").trim();
-  // Odstranimo začetno količino in prepoznano mersko enoto.
-  const kolicina = ime.match(/^\d+(?:[.,/]\d+)?\s*/);
-  if (kolicina) {
-    ime = ime.slice(kolicina[0].length);
-    const enota = prepoznajEnoto(ime);
-    if (enota) ime = ime.slice(enota.dolzina).trim();
-  }
-  ime = ime.toLocaleLowerCase("sl").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ").trim();
-  return oblike[ime] || ime;
-}
-
+// Obrazec za vnos in urejanje seznama domačih sestavin.
 function SestavineDoma({ seznam, setSeznam, recepti, odpriRecept, razdeliSestavine, prepoznajEnoto, nalaganje, napaka }) {
   const [vnos, setVnos] = useState("");
   const [sporocilo, setSporocilo] = useState("");
@@ -51,17 +31,10 @@ function SestavineDoma({ seznam, setSeznam, recepti, odpriRecept, razdeliSestavi
     setSporocilo("");
   }
 
-  // Recept ustreza, če se vsa njegova imena sestavin ujemajo z domačim seznamom.
-  const domacaImena = new Set(seznam.map((sestavina) => imeSestavine(sestavina, prepoznajEnoto)).filter(Boolean));
-  const ustrezniRecepti = domacaImena.size === 0 ? [] : recepti.filter((recept) => {
-    const potrebne = razdeliSestavine(recept.sestavine || "")
-      .map((sestavina) => imeSestavine(sestavina, prepoznajEnoto)).filter(Boolean);
-    return potrebne.length > 0 && potrebne.every((ime) => domacaImena.has(ime));
-  });
-
-  const stevilo = ustrezniRecepti.length;
-  const ostanek = stevilo % 100;
-  const nazivStevila = ostanek === 1 ? "recept" : ostanek === 2 ? "recepta" : ostanek === 3 || ostanek === 4 ? "recepti" : "receptov";
+  // Primerjavo sestavin izvedemo s funkcijo iz ločenega modula.
+  const ustrezniRecepti = poisciRecepte(
+    seznam, recepti, razdeliSestavine, prepoznajEnoto
+  );
 
   return (
     <section className="sestavine-doma" aria-labelledby="naslov-sestavin-doma">
@@ -101,33 +74,13 @@ function SestavineDoma({ seznam, setSeznam, recepti, odpriRecept, razdeliSestavi
         </div>
       )}
 
-      {seznam.length === 0 ? (
-        <div className="prazne-zaloge">
-          <p>Dodaj prvo sestavino in tukaj se bodo prikazali predlogi receptov.</p>
-        </div>
-      ) : (
-        <div className="predlogi-doma">
-          <div className="glava-predlogov-doma">
-            <h3>Recepti zate</h3>
-            {!nalaganje && !napaka && <span>{stevilo} {nazivStevila}</span>}
-          </div>
-          <div aria-live="polite">
-            {nalaganje ? <p>Nalagam recepte …</p>
-              : napaka ? <p role="alert">{napaka}</p>
-              : ustrezniRecepti.length === 0 ? <p className="prazni-predlogi">Ni ustreznih receptov. Poskusi dodati še kakšno sestavino.</p>
-              : <div className="mreza-predlogov-doma">{ustrezniRecepti.map((recept) => (
-                  <button className="kartica-predloga-doma" type="button" key={recept.id} onClick={() => odpriRecept(recept)}>
-                    <span className="slika-predloga-doma">{recept.slika ? <img src={recept.slika} alt="" /> : <span aria-hidden="true">✿</span>}</span>
-                    <span className="vsebina-predloga-doma">
-                      <small className="oznaka-ujemanja">✓ Imaš vse sestavine</small>
-                      <strong>{recept.ime}</strong>
-                      <span>{recept.casPriprave ? `${recept.casPriprave} min` : "Čas ni določen"} · {recept.vrstaObroka || "Domači recept"}</span>
-                    </span>
-                  </button>
-                ))}</div>}
-          </div>
-        </div>
-      )}
+      <PredlogiReceptov
+        seznam={seznam}
+        ustrezniRecepti={ustrezniRecepti}
+        odpriRecept={odpriRecept}
+        nalaganje={nalaganje}
+        napaka={napaka}
+      />
     </section>
   );
 }

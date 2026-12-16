@@ -65,65 +65,65 @@ Uporabnik bo lahko v aplikaciji vnesel sestavine, ki jih ima trenutno doma. Apli
 ### Issue 1 – Dodaj vnos sestavin, ki jih ima uporabnik doma
 
 **Naziv issue:** Dodaj vnos sestavin, ki jih ima uporabnik doma  
-**Opis:**  Uporabniku omogočimo vnos sestavin, ki jih ima trenutno doma.
-**Implementacija:**  V Reactu pripravim vnosno polje, v katero uporabnik vpiše sestavino, ki jo ima doma. Dodam gumb »Dodaj«, s katerim uporabnik potrdi vnos.
-**Odgovoren član:**  Lana Horvat
-**Ocena (Minute):**  60
-**Ocena zahtevnosti:**  3
+**Opis:**  Uporabniku omogočimo vnos sestavin, ki jih ima trenutno doma.  
+**Implementacija:**  V Reactu pripravim vnosno polje, v katero uporabnik vpiše sestavino, ki jo ima doma. Dodam gumb »Dodaj«, s katerim uporabnik potrdi vnos.  
+**Odgovoren član:**  Lana Horvat  
+**Ocena (Minute):**  60  
+**Ocena zahtevnosti:**  3  
 **Povezava do issue:** https://github.com/Lanci105/aplikacija-recepti/issues/11
 
 
 ### Issue 2 – Omogoči dodajanje in odstranjevanje sestavin
 
 **Naziv issue:** Omogoči dodajanje in odstranjevanje sestavin  
-**Opis:**  Uporabnik lahko dodaja sestavine na seznam in odstrani tiste, ki jih ne želi več uporabiti.
-**Implementacija:**  V Reactu ustvarim seznam vnesenih sestavin. Uporabnik lahko dodaja nove sestavine in odstrani posamezno sestavino z gumbom za odstranitev oz z x. Seznam se ob vsaki spremembi posodobi.
-**Odgovoren član:**  Lana Horvat
-**Ocena (Minute):**  30
-**Ocena zahtevnosti:**  2
+**Opis:**  Uporabnik lahko dodaja sestavine na seznam in odstrani tiste, ki jih ne želi več uporabiti.  
+**Implementacija:**  V Reactu ustvarim seznam vnesenih sestavin. Uporabnik lahko dodaja nove sestavine in odstrani posamezno sestavino z gumbom za odstranitev oz z x. Seznam se ob vsaki spremembi posodobi.  
+**Odgovoren član:**  Lana Horvat  
+**Ocena (Minute):**  30  
+**Ocena zahtevnosti:**  2  
 **Povezava do issue:** https://github.com/Lanci105/aplikacija-recepti/issues/12
 
 
 ### Issue 3 – Implementacija primerjave sestavin
 
 **Naziv issue:** Implementacija primerjave sestavin  
-**Opis:**  Aplikacija primerja sestavine, ki jih ima uporabnik doma, s sestavinami posameznega recepta.
-**Implementacija:**  
-**Odgovoren član:**  Nejc Urisek
-**Ocena (Story Points):**  
-**Ocena zahtevnosti:**  3
+**Opis:**  Aplikacija primerja sestavine, ki jih ima uporabnik doma, s sestavinami posameznega recepta.  
+**Implementacija:** Pripravimo funkcijo, ki primerja uporabnikove sestavine s sestavinami shranjenih receptov. Pri primerjavi ne upoštevamo velikih in malih črk ter količin in merskih enot. Recept je ustrezen, če ima uporabnik vse njegove potrebne sestavine.  
+**Odgovoren član:**  Nejc Urisek  
+**Ocena (Minute):**  60  
+**Ocena zahtevnosti:**  3  
 **Povezava do issue:** https://github.com/Lanci105/aplikacija-recepti/issues/13
 
 
 ### Issue 4 – Prikaz receptov, ki jih uporabnik lahko pripravi
 
 **Naziv issue:** Prikaz receptov, ki jih uporabnik lahko pripravi  
-**Opis:**  Aplikacija prikaže recepte, za katere ima uporabnik vse potrebne sestavine.
+**Opis:**  Aplikacija prikaže recepte, za katere ima uporabnik vse potrebne sestavine.  
 **Implementacija:**  
-**Odgovoren član:**  Ivona Duraković Djordjević
+**Odgovoren član:**  Ivona Duraković Djordjević  
 **Ocena (Story Points):**  
-**Ocena zahtevnosti:**  2
+**Ocena zahtevnosti:**  2  
 **Povezava do issue:** https://github.com/Lanci105/aplikacija-recepti/issues/14
 
 
 ### Issue 5 – Dodajanje obvestila, kadar ni ustreznih receptov
 
 **Naziv issue:** Dodajanje obvestila, kadar ni ustreznih receptov  
-**Opis:**  Če aplikacija ne najde receptov, za katere ima uporabnik vse sestavine mu prikaže obvestilo.
-**Implementacija:**  
-**Odgovoren član:**  Nejc Urisek
-**Ocena (Story Points):**  
-**Ocena zahtevnosti:**  2
+**Opis:**  Če aplikacija ne najde receptov, za katere ima uporabnik vse sestavine mu prikaže obvestilo.  
+**Implementacija:** Preverimo, ali seznam ustreznih receptov vsebuje rezultate. Če ne vsebuje nobenega, prikažemo sporočilo »Ni ustreznih receptov.« Če uporabnik ni vnesel nobene sestavine, prikažemo sporočilo »Vnesite vsaj eno sestavino.«  
+**Odgovoren član:**  Nejc Urisek  
+**Ocena (Minute):**  20  
+**Ocena zahtevnosti:**  2  
 **Povezava do issue:** https://github.com/Lanci105/aplikacija-recepti/issues/15
 
 
 ### Issue 6 – Testiranje funkcionalnosti predlaganja receptov
 
 **Naziv issue:** Testiranje funkcionalnosti predlaganja receptov  
-**Opis:**  Preverimo delovanje vnosa sestavin, primerjave in prikaza ustreznih receptov.
+**Opis:**  Preverimo delovanje vnosa sestavin, primerjave in prikaza ustreznih receptov.  
 **Implementacija:**  
-**Odgovoren član:**  Ivona Duraković Djordjević
+**Odgovoren član:**  Ivona Duraković Djordjević  
 **Ocena (Story Points):**  
-**Ocena zahtevnosti:**  3
+**Ocena zahtevnosti:**  3  
 **Povezava do issue:** https://github.com/Lanci105/aplikacija-recepti/issues/16
 

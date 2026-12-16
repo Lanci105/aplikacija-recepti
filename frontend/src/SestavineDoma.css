@@ -1,0 +1,126 @@
+/* Razdelek za predloge iz domačih sestavin. */
+.sestavine-doma {
+  margin: 32px 0 70px;
+  padding: clamp(20px, 4vw, 38px);
+  border: 1px solid #dce7d7;
+  border-radius: 24px;
+  background: linear-gradient(135deg, #f1f6ec, #fbfaf3);
+  box-shadow: 0 10px 32px rgb(46 66 50 / 5%);
+}
+.glava-sestavin-doma { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+.ikona-kosare {
+  display: grid;
+  width: 52px;
+  height: 52px;
+  flex: 0 0 52px;
+  place-items: center;
+  border: 1px solid #d5e2ce;
+  border-radius: 16px;
+  background: #e4eedc;
+  color: #426b4c;
+}
+.ikona-kosare svg { width: 27px; height: 27px; }
+.glava-sestavin-doma .oznaka { margin: 0 0 5px; }
+.glava-sestavin-doma h2 {
+  margin: 0;
+  color: #263d2c;
+  font: 500 clamp(2rem, 5vw, 3rem)/1.1 Georgia, "Times New Roman", serif;
+  letter-spacing: -0.035em;
+}
+.glava-sestavin-doma p:last-child { margin: 8px 0 0; color: #607162; }
+.vnos-sestavin-doma { display: grid; gap: 8px; width: min(100%, 560px); margin: 24px auto 0; }
+.vnos-sestavin-doma label { text-align: center; color: #46574b; font-size: 0.9rem; font-weight: 700; }
+.vnos-sestavin-doma > div { display: flex; flex-wrap: wrap; gap: 10px; }
+.vnos-sestavin-doma input {
+  flex: 1 1 180px;
+  min-width: 0;
+  min-height: 46px;
+  padding: 10px 16px;
+  border: 1px solid #d4dfd0;
+  border-radius: 14px;
+  background: #fff;
+  color: #26352c;
+  font: inherit;
+}
+.vnos-sestavin-doma input:focus-visible,
+.seznam-sestavin-doma button:focus-visible,
+.kartica-predloga-doma:focus-visible { outline: 3px solid #789477; outline-offset: 3px; }
+.vnos-sestavin-doma .glavni-gumb { border-radius: 14px; padding: 10px 20px; }
+.izbrane-sestavine-doma { margin-top: 20px; text-align: center; }
+.izbrane-sestavine-doma h3 { margin: 0 0 9px; color: #46574b; font-size: 0.9rem; }
+.seznam-sestavin-doma { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.seznam-sestavin-doma li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  padding: 4px 5px 4px 13px;
+  border: 1px solid #cbdcc5;
+  border-radius: 999px;
+  background: #e3eedb;
+  color: #34543a;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+.seznam-sestavin-doma button {
+  display: grid;
+  width: 30px;
+  min-height: 30px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #426b4c;
+  font-size: 1.2rem;
+}
+.seznam-sestavin-doma button:hover { transform: none; background: #cfdfc8; }
+.sporocilo-sestavin-doma { text-align: center; color: #a54836; }
+.prazne-zaloge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: min(100%, 560px);
+  margin: 24px auto 0;
+  text-align: center;
+  padding: 12px 16px;
+  border: 1px dashed #cbdcc5;
+  border-radius: 14px;
+  color: #617362;
+}
+.prazne-zaloge p { margin: 0; }
+.predlogi-doma { margin-top: 26px; padding-top: 22px; border-top: 1px solid #d7e3d2; }
+.glava-predlogov-doma { display: flex; flex-direction: column; align-items: center; gap: 4px; margin-bottom: 20px; text-align: center; }
+.glava-predlogov-doma h3 { margin: 0; color: #2e4833; font: 500 clamp(1.6rem, 3vw, 2.2rem) Georgia, "Times New Roman", serif; }
+.glava-predlogov-doma > span { color: #667969; font-size: 0.85rem; }
+.prazni-predlogi { text-align: center; color: #617362; }
+.mreza-predlogov-doma { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; max-width: 1050px; margin: 0 auto; }
+.kartica-predloga-doma {
+  flex: 0 1 calc((100% - 32px) / 3);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  min-width: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid #dfe7da;
+  border-radius: 16px;
+  background: #fff;
+  color: #2e4833;
+}
+.kartica-predloga-doma:hover { border-color: #b6cbb0; transform: translateY(-2px); }
+.slika-predloga-doma { display: grid; height: 145px; place-items: center; overflow: hidden; background: #e6eedf; color: #789477; font-size: 2rem; }
+.slika-predloga-doma img { width: 100%; height: 100%; object-fit: cover; }
+.vsebina-predloga-doma { display: grid; justify-items: center; gap: 7px; padding: 14px; text-align: center; }
+.oznaka-ujemanja { justify-self: center; padding: 5px 8px; border-radius: 999px; background: #e8f1e2; color: #426b4c; font-size: 0.7rem; }
+.vsebina-predloga-doma strong { overflow-wrap: anywhere; font: 600 1.2rem Georgia, "Times New Roman", serif; }
+.vsebina-predloga-doma > span { color: #69786d; font-size: 0.8rem; }
+@media (max-width: 850px) { .kartica-predloga-doma { flex-basis: calc((100% - 16px) / 2); } }
+@media (max-width: 520px) {
+  .kartica-predloga-doma { flex-basis: 100%; }
+  .glava-sestavin-doma { gap: 10px; }
+  .ikona-kosare { width: 42px; height: 42px; flex-basis: 42px; border-radius: 12px; }
+  .ikona-kosare svg { width: 23px; height: 23px; }
+}

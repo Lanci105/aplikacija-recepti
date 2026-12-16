@@ -31,34 +31,34 @@ Uporabnik bo lahko v aplikaciji vnesel sestavine, ki jih ima trenutno doma. Apli
 
 | Kriterij | 1 | 2 | 3 | 4 | 5 |
 |---|---:|---:|--:|--:|--:|
-| E1.1 – Explicit Clarification-Seeking | | |   | 1 |   |
-| E1.2 – Quantified / Measurable Requirements | | | 1 |   |   |
-| E1.3 – Bounded Vocabulary & Enumerated Definitions | | |   | 1 |   |
-| E1.4 – Normative & Structural Consistency | | |   |   | 1 |
-| E1.5 – Explicit Scope & Verification Boundaries | | |   |   | 1 |
-| E2.1 – Atomic Functional & Behavioral Statements | | |   | 1 |   |
-| E2.2 – Singular Architecture & Design Facts | | |   |   | 1 |
-| E2.3 – Isolated Risk, Assumption, Edge-Case & Constraint Entries | | |   | 1 |   |
-| E2.4 – Singular Definitional, Scenario & Relational Statements | | |   | 1 |   |
-| E2.5 – Singular Security & Privacy Properties | | | 1 |   |   |
-| E3.1 – Verification Criteria & Measurable Outcomes | | |   |   | 1 |
-| E3.2 – Verification Scenarios & Validation Methods | | |   | 1 |   |
-| E3.3 – Comprehensive Verification Coverage | | |   | 1 |   |
-| E3.4 – Verification Completion & Readiness | | |   |   | 1 |
+| E1.1 – Explicit Clarification-Seeking | | |   | 2 |   |
+| E1.2 – Quantified / Measurable Requirements | | | 1 |   |  1  |
+| E1.3 – Bounded Vocabulary & Enumerated Definitions | | |   | 1 |  1 |
+| E1.4 – Normative & Structural Consistency | | |   |   | 2 |
+| E1.5 – Explicit Scope & Verification Boundaries | | |   |   | 2 |
+| E2.1 – Atomic Functional & Behavioral Statements | | |   | 1 |  1 |
+| E2.2 – Singular Architecture & Design Facts | | |   | 1  | 1 |
+| E2.3 – Isolated Risk, Assumption, Edge-Case & Constraint Entries | | |  1 | 1 |   |
+| E2.4 – Singular Definitional, Scenario & Relational Statements | | |   | 1 |  1 |
+| E2.5 – Singular Security & Privacy Properties | | | 2 |   |   |
+| E3.1 – Verification Criteria & Measurable Outcomes | | |   |   | 2 |
+| E3.2 – Verification Scenarios & Validation Methods | | |  1 | 1 |   |
+| E3.3 – Comprehensive Verification Coverage | | |  1 | 1 |   |
+| E3.4 – Verification Completion & Readiness | | |   |   | 2 |
 
 ### 3.2 Precise (P) – natančnost specifikacije
 
 | Kriterij | 1 | 2 | 3 | 4 | 5 |
 |---|---:|---:|--:|--:|--:|
-| P1.1 – Declared Assumptions & Dependencies | | | 1 |   |   |
-| P1.2 – Explicit Constraint & Scope Boundaries | | |   | 1 |   |
-| P1.3 – Requirement/Task-Level Dependency & Risk Traceability | | |   |   | 1 |
-| P1.4 – Dependency Verification & Failure-Mode Handling | | |   | 1 |   |
-| P2.1 – Functional and User Requirement Coverage | | |   |   | 1 |
-| P2.2 – Exceptional Behavior & Scope Definition | | |   | 1 |   |
-| P2.3 – Technical, Operational & Quality Constraints | | | 1 |   |   |
-| P2.4 – Dependency & Delivery Planning | | |   | 1 |   |
-| P2.5 – Specification Completeness Management | | |   | 1 |   |
+| P1.1 – Declared Assumptions & Dependencies | | | 1 |   | 1  |
+| P1.2 – Explicit Constraint & Scope Boundaries | | |   | 1 | 1  |
+| P1.3 – Requirement/Task-Level Dependency & Risk Traceability | | |   |  1 | 1 |
+| P1.4 – Dependency Verification & Failure-Mode Handling | | |   | 2 |   |
+| P2.1 – Functional and User Requirement Coverage | | |   |   | 2 |
+| P2.2 – Exceptional Behavior & Scope Definition | | |  1 | 1 |   |
+| P2.3 – Technical, Operational & Quality Constraints | | | 1 | 1  |   |
+| P2.4 – Dependency & Delivery Planning | | |   | 2 |   |
+| P2.5 – Specification Completeness Management | | |   | 2 |   |
 
 ## 4. ISSUES
 
@@ -66,7 +66,7 @@ Uporabnik bo lahko v aplikaciji vnesel sestavine, ki jih ima trenutno doma. Apli
 
 **Naziv issue:** Dodaj vnos sestavin, ki jih ima uporabnik doma  
 **Opis:**  Uporabniku omogočimo vnos sestavin, ki jih ima trenutno doma.
-**Implementacija:**  
+**Implementacija:**  V Reactu pripravim vnosno polje, v katero uporabnik vpiše sestavino, ki jo ima doma. Dodam gumb »Dodaj«, s katerim uporabnik potrdi vnos.
 **Odgovoren član:**  Lana Horvat
 **Ocena (Minute):**  60
 **Ocena zahtevnosti:**  3
@@ -77,7 +77,7 @@ Uporabnik bo lahko v aplikaciji vnesel sestavine, ki jih ima trenutno doma. Apli
 
 **Naziv issue:** Omogoči dodajanje in odstranjevanje sestavin  
 **Opis:**  Uporabnik lahko dodaja sestavine na seznam in odstrani tiste, ki jih ne želi več uporabiti.
-**Implementacija:**  
+**Implementacija:**  V Reactu ustvarim seznam vnesenih sestavin. Uporabnik lahko dodaja nove sestavine in odstrani posamezno sestavino z gumbom za odstranitev oz z x. Seznam se ob vsaki spremembi posodobi.
 **Odgovoren član:**  Lana Horvat
 **Ocena (Minute):**  30
 **Ocena zahtevnosti:**  2
@@ -98,7 +98,7 @@ Uporabnik bo lahko v aplikaciji vnesel sestavine, ki jih ima trenutno doma. Apli
 ### Issue 4 – Prikaz receptov, ki jih uporabnik lahko pripravi
 
 **Naziv issue:** Prikaz receptov, ki jih uporabnik lahko pripravi  
-**Opis:**  Aplikacija prikaže recepte, za katere ima uporabik vse potrebne sestavine.
+**Opis:**  Aplikacija prikaže recepte, za katere ima uporabnik vse potrebne sestavine.
 **Implementacija:**  
 **Odgovoren član:**  Ivona Duraković Djordjević
 **Ocena (Story Points):**  
@@ -109,7 +109,7 @@ Uporabnik bo lahko v aplikaciji vnesel sestavine, ki jih ima trenutno doma. Apli
 ### Issue 5 – Dodajanje obvestila, kadar ni ustreznih receptov
 
 **Naziv issue:** Dodajanje obvestila, kadar ni ustreznih receptov  
-**Opis:**  e aplikacija ne najde receptov, za katere ima uporabnik vse sestavine mu prikaže obvestilo.
+**Opis:**  Če aplikacija ne najde receptov, za katere ima uporabnik vse sestavine mu prikaže obvestilo.
 **Implementacija:**  
 **Odgovoren član:**  Nejc Urisek
 **Ocena (Story Points):**  

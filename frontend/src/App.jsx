@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import AuthModal from "./AuthModal";
 import ProfileModal from "./ProfileModal";
+import SestavineDoma from "./SestavineDoma";
 import "./App.css";
 
 //povezava z api in obrazci
@@ -202,6 +203,7 @@ function App() {
   const [izbranePorcije, setIzbranePorcije] = useState(2);
   const [enoteSestavin, setEnoteSestavin] = useState("metrične");
   const [aktivnaStran, setAktivnaStran] = useState("domov");
+  const [domaceSestavine, setDomaceSestavine] = useState([]);
   const [meniMobilniOdprt, setMeniMobilniOdprt] = useState(false);
   const [uporabnik, setUporabnik] = useState(null);
   const [mojiRecepti, setMojiRecepti] = useState([]);
@@ -892,6 +894,8 @@ function App() {
             <button type="button" onClick={() => odpriSekcijo("beljakovinski")}><span>✦</span><strong>Visoko beljakovinski</strong><small>Nasitne ideje po treningu</small></button>
             <button type="button" onClick={() => odpriSekcijo("hitri")}><span>◷</span><strong>Hitro pripravljeno</strong><small>Manj časa v kuhinji</small></button>
           </div>
+
+          <SestavineDoma seznam={domaceSestavine} setSeznam={setDomaceSestavine} recepti={recepti} odpriRecept={odpriRecept} razdeliSestavine={razdeliSestavine} prepoznajEnoto={prepoznajEnoto} nalaganje={nalaganje} napaka={napaka} />
 
           {napaka && <p className="napaka" role="alert">{napaka}</p>}
           {nalaganje && <p>Nalagam recepte …</p>}

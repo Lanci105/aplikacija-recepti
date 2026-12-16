@@ -12,11 +12,12 @@ Uporabnik bo lahko v aplikaciji vnesel sestavine, ki jih ima trenutno doma. Apli
 
 ## 2. Sprejemni kriteriji
 
-1. Uporabnik lahko vnese več sestavin, ki jih ima doma.
+1. Uporabnik lahko vnese več sestavin.
 2. Uporabnik lahko dodaja in odstranjuje sestavine s seznama.
-3. Aplikacija na podlagi vnesenih sestavin poišče ustrezne recepte.
+3. Aplikacija primerja vnesene sestavine s sestavinami receptov.
 4. Aplikacija prikaže recepte, za katere ima uporabnik vse potrebne sestavine.
-5. Če ni ustreznih receptov, aplikacija prikaže obvestilo, da ni najdenih receptov.
+5. Če ni ustreznih receptov, aplikacija pokaže obvestilo.
+6. Če uporabnik ne vnese nobene sestavine, ga aplikacija pozove k vnosu.
 
 ## 3. Ocena kakovosti specifikacije po modelu EPIC
 
@@ -29,99 +30,99 @@ Uporabnik bo lahko v aplikaciji vnesel sestavine, ki jih ima trenutno doma. Apli
 ### 3.1 Expressive (E) – jasnost specifikacije
 
 | Kriterij | 1 | 2 | 3 | 4 | 5 |
-|---|---:|---:|---:|---:|---:|
-| E1.1 – Explicit Clarification-Seeking | | | | | |
-| E1.2 – Quantified / Measurable Requirements | | | | | |
-| E1.3 – Bounded Vocabulary & Enumerated Definitions | | | | | |
-| E1.4 – Normative & Structural Consistency | | | | | |
-| E1.5 – Explicit Scope & Verification Boundaries | | | | | |
-| E2.1 – Atomic Functional & Behavioral Statements | | | | | |
-| E2.2 – Singular Architecture & Design Facts | | | | | |
-| E2.3 – Isolated Risk, Assumption, Edge-Case & Constraint Entries | | | | | |
-| E2.4 – Singular Definitional, Scenario & Relational Statements | | | | | |
-| E2.5 – Singular Security & Privacy Properties | | | | | |
-| E3.1 – Verification Criteria & Measurable Outcomes | | | | | |
-| E3.2 – Verification Scenarios & Validation Methods | | | | | |
-| E3.3 – Comprehensive Verification Coverage | | | | | |
-| E3.4 – Verification Completion & Readiness | | | | | |
+|---|---:|---:|--:|--:|--:|
+| E1.1 – Explicit Clarification-Seeking | | |   | 1 |   |
+| E1.2 – Quantified / Measurable Requirements | | | 1 |   |   |
+| E1.3 – Bounded Vocabulary & Enumerated Definitions | | |   | 1 |   |
+| E1.4 – Normative & Structural Consistency | | |   |   | 1 |
+| E1.5 – Explicit Scope & Verification Boundaries | | |   |   | 1 |
+| E2.1 – Atomic Functional & Behavioral Statements | | |   | 1 |   |
+| E2.2 – Singular Architecture & Design Facts | | |   |   | 1 |
+| E2.3 – Isolated Risk, Assumption, Edge-Case & Constraint Entries | | |   | 1 |   |
+| E2.4 – Singular Definitional, Scenario & Relational Statements | | |   | 1 |   |
+| E2.5 – Singular Security & Privacy Properties | | | 1 |   |   |
+| E3.1 – Verification Criteria & Measurable Outcomes | | |   |   | 1 |
+| E3.2 – Verification Scenarios & Validation Methods | | |   | 1 |   |
+| E3.3 – Comprehensive Verification Coverage | | |   | 1 |   |
+| E3.4 – Verification Completion & Readiness | | |   |   | 1 |
 
 ### 3.2 Precise (P) – natančnost specifikacije
 
 | Kriterij | 1 | 2 | 3 | 4 | 5 |
-|---|---:|---:|---:|---:|---:|
-| P1.1 – Declared Assumptions & Dependencies | | | | | |
-| P1.2 – Explicit Constraint & Scope Boundaries | | | | | |
-| P1.3 – Requirement/Task-Level Dependency & Risk Traceability | | | | | |
-| P1.4 – Dependency Verification & Failure-Mode Handling | | | | | |
-| P2.1 – Functional and User Requirement Coverage | | | | | |
-| P2.2 – Exceptional Behavior & Scope Definition | | | | | |
-| P2.3 – Technical, Operational & Quality Constraints | | | | | |
-| P2.4 – Dependency & Delivery Planning | | | | | |
-| P2.5 – Specification Completeness Management | | | | | |
+|---|---:|---:|--:|--:|--:|
+| P1.1 – Declared Assumptions & Dependencies | | | 1 |   |   |
+| P1.2 – Explicit Constraint & Scope Boundaries | | |   | 1 |   |
+| P1.3 – Requirement/Task-Level Dependency & Risk Traceability | | |   |   | 1 |
+| P1.4 – Dependency Verification & Failure-Mode Handling | | |   | 1 |   |
+| P2.1 – Functional and User Requirement Coverage | | |   |   | 1 |
+| P2.2 – Exceptional Behavior & Scope Definition | | |   | 1 |   |
+| P2.3 – Technical, Operational & Quality Constraints | | | 1 |   |   |
+| P2.4 – Dependency & Delivery Planning | | |   | 1 |   |
+| P2.5 – Specification Completeness Management | | |   | 1 |   |
 
 ## 4. ISSUES
 
 ### Issue 1 – Dodaj vnos sestavin, ki jih ima uporabnik doma
 
-**Naziv issue:** Dodaj vnos sestavin, ki jih ima uporabnik doma
-**Opis:** Uporabnik lahko v aplikaciji vnese sestavine, ki jih ima trenutno na voljo.
-**Implementacija:**
-**Odgovoren član:**
-**Ocena (Story Points):**
-**Ocena zahtevnosti:**
+**Naziv issue:** Dodaj vnos sestavin, ki jih ima uporabnik doma  
+**Opis:**  
+**Implementacija:**  
+**Odgovoren član:**  
+**Ocena (Story Points):**  
+**Ocena zahtevnosti:**  
 **Povezava do issue:**
 
 
 ### Issue 2 – Omogoči dodajanje in odstranjevanje sestavin
 
-**Naziv issue:** Omogoči dodajanje in odstranjevanje sestavin
-**Opis:** Uporabnik lahko sestavine dodaja na seznam in jih po potrebi odstrani.
-**Implementacija:**
-**Odgovoren član:**
-**Ocena (Story Points):**
-**Ocena zahtevnosti:**
+**Naziv issue:** Omogoči dodajanje in odstranjevanje sestavin  
+**Opis:**  
+**Implementacija:**  
+**Odgovoren član:**  
+**Ocena (Story Points):**  
+**Ocena zahtevnosti:**  
 **Povezava do issue:**
 
 
-### Issue 3 – Implementiraj primerjavo sestavin
+### Issue 3 – Implementacija primerjave sestavin
 
-**Naziv issue:** Implementiraj primerjavo sestavin
-**Opis:** Aplikacija primerja sestavine uporabnika s sestavinami posameznega recepta.
-**Implementacija:**
-**Odgovoren član:**
-**Ocena (Story Points):**
-**Ocena zahtevnosti:**
+**Naziv issue:** Implementacija primerjave sestavin  
+**Opis:**  
+**Implementacija:**  
+**Odgovoren član:**  
+**Ocena (Story Points):**  
+**Ocena zahtevnosti:**  
 **Povezava do issue:**
 
 
-### Issue 4 – Prikaži recepte, ki jih lahko uporabnik pripravi
+### Issue 4 – Prikaz receptov, ki jih uporabnik lahko pripravi
 
-**Naziv issue:** Prikaži recepte, ki jih lahko uporabnik pripravi
-**Opis:** Aplikacija prikaže recepte, za katere ima uporabnik vse potrebne sestavine.
-**Implementacija:**
-**Odgovoren član:**
-**Ocena (Story Points):**
-**Ocena zahtevnosti:**
+**Naziv issue:** Prikaz receptov, ki jih uporabnik lahko pripravi  
+**Opis:**  
+**Implementacija:**  
+**Odgovoren član:**  
+**Ocena (Story Points):**  
+**Ocena zahtevnosti:**  
 **Povezava do issue:**
 
 
-### Issue 5 – Dodaj obvestilo, kadar ni ustreznih receptov
+### Issue 5 – Dodajanje obvestila, kadar ni ustreznih receptov
 
-**Naziv issue:** Dodaj obvestilo, kadar ni ustreznih receptov
-**Opis:** Če aplikacija ne najde ustreznih receptov, uporabniku prikaže ustrezno sporočilo.
-**Implementacija:**
-**Odgovoren član:**
-**Ocena (Story Points):**
-**Ocena zahtevnosti:**
+**Naziv issue:** Dodajanje obvestila, kadar ni ustreznih receptov  
+**Opis:**  
+**Implementacija:**  
+**Odgovoren član:**  
+**Ocena (Story Points):**  
+**Ocena zahtevnosti:**  
 **Povezava do issue:**
 
 
-### Issue 6 – Testiraj funkcionalnost predlaganja receptov
+### Issue 6 – Testiranje funkcionalnosti predlaganja receptov
 
-**Naziv issue:** Testiraj funkcionalnost predlaganja receptov
-**Opis:** Preveri delovanje vnosa sestavin, primerjave in prikaza receptov.
-**Implementacija:**
-**Odgovoren član:**
-**Ocena (Story Points):**
-**Ocena zahtevnosti:**
+**Naziv issue:** Testiranje funkcionalnosti predlaganja receptov  
+**Opis:**  
+**Implementacija:**  
+**Odgovoren član:**  
+**Ocena (Story Points):**  
+**Ocena zahtevnosti:**  
 **Povezava do issue:**

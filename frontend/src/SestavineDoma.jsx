@@ -1,10 +1,8 @@
 import { useState } from "react";
 import "./SestavineDoma.css";
-import { poisciRecepte } from "./predlogiReceptov";
-import PredlogiReceptov from "./PredlogiReceptov";
 
 // Obrazec za vnos in urejanje seznama domačih sestavin.
-function SestavineDoma({ seznam, setSeznam, recepti, odpriRecept, razdeliSestavine, prepoznajEnoto, nalaganje, napaka }) {
+function SestavineDoma({ seznam, setSeznam }) {
   const [vnos, setVnos] = useState("");
   const [sporocilo, setSporocilo] = useState("");
 
@@ -30,11 +28,6 @@ function SestavineDoma({ seznam, setSeznam, recepti, odpriRecept, razdeliSestavi
     setSeznam((prejsnji) => prejsnji.filter((_, mesto) => mesto !== indeks));
     setSporocilo("");
   }
-
-  // Primerjavo sestavin izvedemo s funkcijo iz ločenega modula.
-  const ustrezniRecepti = poisciRecepte(
-    seznam, recepti, razdeliSestavine, prepoznajEnoto
-  );
 
   return (
     <section className="sestavine-doma" aria-labelledby="naslov-sestavin-doma">
@@ -74,13 +67,7 @@ function SestavineDoma({ seznam, setSeznam, recepti, odpriRecept, razdeliSestavi
         </div>
       )}
 
-      <PredlogiReceptov
-        seznam={seznam}
-        ustrezniRecepti={ustrezniRecepti}
-        odpriRecept={odpriRecept}
-        nalaganje={nalaganje}
-        napaka={napaka}
-      />
+
     </section>
   );
 }

@@ -12,8 +12,8 @@ import org.mockito.ArgumentCaptor;
 import static org.mockito.ArgumentMatchers.any;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
-import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import org.mockito.junit.jupiter.MockitoExtension;
@@ -28,10 +28,10 @@ import jakarta.servlet.http.HttpSession;
 class AuthControllerTest {
 
     @Mock
-    private UporabnikRepository uporabnikRepository;
+    private UporabnikRepository uporabnikRepository; //ponarejen repozitorij
 
     @InjectMocks
-    private AuthController authController;
+    private AuthController authController; //kontroler za fake repozitorij
 
     // Test 1: preveri, da uspešna registracija shrani normalizirano e-pošto in zgoščeno geslo.
     @Test
@@ -56,7 +56,7 @@ class AuthControllerTest {
         assertInstanceOf(AuthController.JavniUporabnik.class, odgovor.getBody());
     }
 
-    //Test 2: neujemajoči se gesli morata ustaviti registracijo, preden se karkoli shrani.
+    //Test 2: neujemajoči gesli morata ustaviti registracijo, preden se karkoli shrani.
     @Test
     void registracijaZNeujemajocimaGeslomaVrneNapako() {
         ResponseEntity<?> odgovor = authController.registracija(

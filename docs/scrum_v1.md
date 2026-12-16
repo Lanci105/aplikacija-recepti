@@ -65,64 +65,65 @@ Uporabnik bo lahko v aplikaciji vnesel sestavine, ki jih ima trenutno doma. Apli
 ### Issue 1 – Dodaj vnos sestavin, ki jih ima uporabnik doma
 
 **Naziv issue:** Dodaj vnos sestavin, ki jih ima uporabnik doma  
-**Opis:**  
+**Opis:**  Uporabniku omogočimo vnos sestavin, ki jih ima trenutno doma.
 **Implementacija:**  
-**Odgovoren član:**  
-**Ocena (Story Points):**  
-**Ocena zahtevnosti:**  
-**Povezava do issue:**
+**Odgovoren član:**  Lana Horvat
+**Ocena (Minute):**  60
+**Ocena zahtevnosti:**  3
+**Povezava do issue:** https://github.com/Lanci105/aplikacija-recepti/issues/11
 
 
 ### Issue 2 – Omogoči dodajanje in odstranjevanje sestavin
 
 **Naziv issue:** Omogoči dodajanje in odstranjevanje sestavin  
-**Opis:**  
+**Opis:**  Uporabnik lahko dodaja sestavine na seznam in odstrani tiste, ki jih ne želi več uporabiti.
 **Implementacija:**  
-**Odgovoren član:**  
-**Ocena (Story Points):**  
-**Ocena zahtevnosti:**  
-**Povezava do issue:**
+**Odgovoren član:**  Lana Horvat
+**Ocena (Minute):**  30
+**Ocena zahtevnosti:**  2
+**Povezava do issue:** https://github.com/Lanci105/aplikacija-recepti/issues/12
 
 
 ### Issue 3 – Implementacija primerjave sestavin
 
 **Naziv issue:** Implementacija primerjave sestavin  
-**Opis:**  
+**Opis:**  Aplikacija primerja sestavine, ki jih ima uporabnik doma, s sestavinami posameznega recepta.
 **Implementacija:**  
-**Odgovoren član:**  
+**Odgovoren član:**  Nejc Urisek
 **Ocena (Story Points):**  
-**Ocena zahtevnosti:**  
-**Povezava do issue:**
+**Ocena zahtevnosti:**  3
+**Povezava do issue:** https://github.com/Lanci105/aplikacija-recepti/issues/13
 
 
 ### Issue 4 – Prikaz receptov, ki jih uporabnik lahko pripravi
 
 **Naziv issue:** Prikaz receptov, ki jih uporabnik lahko pripravi  
-**Opis:**  
+**Opis:**  Aplikacija prikaže recepte, za katere ima uporabik vse potrebne sestavine.
 **Implementacija:**  
-**Odgovoren član:**  
+**Odgovoren član:**  Ivona Duraković Djordjević
 **Ocena (Story Points):**  
-**Ocena zahtevnosti:**  
-**Povezava do issue:**
+**Ocena zahtevnosti:**  2
+**Povezava do issue:** https://github.com/Lanci105/aplikacija-recepti/issues/14
 
 
 ### Issue 5 – Dodajanje obvestila, kadar ni ustreznih receptov
 
 **Naziv issue:** Dodajanje obvestila, kadar ni ustreznih receptov  
-**Opis:**  
+**Opis:**  e aplikacija ne najde receptov, za katere ima uporabnik vse sestavine mu prikaže obvestilo.
 **Implementacija:**  
-**Odgovoren član:**  
+**Odgovoren član:**  Nejc Urisek
 **Ocena (Story Points):**  
-**Ocena zahtevnosti:**  
-**Povezava do issue:**
+**Ocena zahtevnosti:**  2
+**Povezava do issue:** https://github.com/Lanci105/aplikacija-recepti/issues/15
 
 
 ### Issue 6 – Testiranje funkcionalnosti predlaganja receptov
 
 **Naziv issue:** Testiranje funkcionalnosti predlaganja receptov  
-**Opis:**  
+**Opis:**  Preverimo delovanje vnosa sestavin, primerjave in prikaza ustreznih receptov.
 **Implementacija:**  
-**Odgovoren član:**  
+**Odgovoren član:**  Ivona Duraković Djordjević
 **Ocena (Story Points):**  
-**Ocena zahtevnosti:**  
-**Povezava do issue:**
+**Ocena zahtevnosti:**  3
+**Povezava do issue:** https://github.com/Lanci105/aplikacija-recepti/issues/16
+

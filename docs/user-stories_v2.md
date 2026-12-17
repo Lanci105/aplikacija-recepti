@@ -177,6 +177,6 @@ Kot prijavljena uporabnica želim recepte dodajati med priljubljene in jih odstr
 
 ## Povezani GitHub Issue
 
-- Za ustvariti v repozitoriju `Lanci105/aplikacija-recepti` (naslov: **Shranjevanje in pregled priljubljenih receptov**).
+- Glavni issue: [#9 – Pregled priljubljenih](https://github.com/Lanci105/aplikacija-recepti/issues/9); razdeljen je na pod-issueje [#17](https://github.com/Lanci105/aplikacija-recepti/issues/17), [#18](https://github.com/Lanci105/aplikacija-recepti/issues/18), [#19](https://github.com/Lanci105/aplikacija-recepti/issues/19) in [#20](https://github.com/Lanci105/aplikacija-recepti/issues/20).
 
 ---

@@ -1,10 +1,27 @@
 import { useState } from "react";
 import "./SestavineDoma.css";
+import PredlogiReceptov from "./PredlogiReceptov.jsx";
+import { poisciRecepte } from "./predlogiReceptov";
 
 // Obrazec za vnos in urejanje seznama domačih sestavin.
-function SestavineDoma({ seznam, setSeznam }) {
+function SestavineDoma({
+  seznam,
+  setSeznam,
+  recepti,
+  odpriRecept,
+  razdeliSestavine,
+  prepoznajEnoto,
+  nalaganje,
+  napaka,
+}) {
   const [vnos, setVnos] = useState("");
   const [sporocilo, setSporocilo] = useState("");
+  const ustrezniRecepti = poisciRecepte(
+    seznam,
+    recepti,
+    razdeliSestavine,
+    prepoznajEnoto
+  );
 
   // Odstranimo odvečne presledke in preprečimo prazne ali podvojene vnose.
   function dodajSestavino(event) {
@@ -66,8 +83,13 @@ function SestavineDoma({ seznam, setSeznam }) {
           </ul>
         </div>
       )}
-
-
+      <PredlogiReceptov
+        seznam={seznam}
+        ustrezniRecepti={ustrezniRecepti}
+        odpriRecept={odpriRecept}
+        nalaganje={nalaganje}
+        napaka={napaka}
+      />
     </section>
   );
 }

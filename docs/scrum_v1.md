@@ -31,34 +31,34 @@ Uporabnik bo lahko v aplikaciji vnesel sestavine, ki jih ima trenutno doma. Apli
 
 | Kriterij | 1 | 2 | 3 | 4 | 5 |
 |---|---:|---:|--:|--:|--:|
-| E1.1 – Explicit Clarification-Seeking | | |   | 2 |   |
-| E1.2 – Quantified / Measurable Requirements | | | 1 |   |  1  |
-| E1.3 – Bounded Vocabulary & Enumerated Definitions | | |   | 1 |  1 |
-| E1.4 – Normative & Structural Consistency | | |   |   | 2 |
-| E1.5 – Explicit Scope & Verification Boundaries | | |   |   | 2 |
-| E2.1 – Atomic Functional & Behavioral Statements | | |   | 1 |  1 |
-| E2.2 – Singular Architecture & Design Facts | | |   | 1  | 1 |
-| E2.3 – Isolated Risk, Assumption, Edge-Case & Constraint Entries | | |  1 | 1 |   |
-| E2.4 – Singular Definitional, Scenario & Relational Statements | | |   | 1 |  1 |
-| E2.5 – Singular Security & Privacy Properties | | | 2 |   |   |
-| E3.1 – Verification Criteria & Measurable Outcomes | | |   |   | 2 |
-| E3.2 – Verification Scenarios & Validation Methods | | |  1 | 1 |   |
-| E3.3 – Comprehensive Verification Coverage | | |  1 | 1 |   |
-| E3.4 – Verification Completion & Readiness | | |   |   | 2 |
+| E1.1 – Explicit Clarification-Seeking | | |   | 3 |   |
+| E1.2 – Quantified / Measurable Requirements | | | 1 | 1 |  1  |
+| E1.3 – Bounded Vocabulary & Enumerated Definitions | | | 1 | 1 |  1 |
+| E1.4 – Normative & Structural Consistency | | |   | 1 | 2 |
+| E1.5 – Explicit Scope & Verification Boundaries | | |   |   | 3 |
+| E2.1 – Atomic Functional & Behavioral Statements | | |   | 2 |  1 |
+| E2.2 – Singular Architecture & Design Facts | | |   | 1  | 2 |
+| E2.3 – Isolated Risk, Assumption, Edge-Case & Constraint Entries | | |  1 | 2 |   |
+| E2.4 – Singular Definitional, Scenario & Relational Statements | | |   | 1 |  2 |
+| E2.5 – Singular Security & Privacy Properties | | | 2 | 1  |   |
+| E3.1 – Verification Criteria & Measurable Outcomes | | |   |   | 3 |
+| E3.2 – Verification Scenarios & Validation Methods | | |  1 | 2 |   |
+| E3.3 – Comprehensive Verification Coverage | | |  1 | 1 | 1 |
+| E3.4 – Verification Completion & Readiness | | |   |   | 3 |
 
 ### 3.2 Precise (P) – natančnost specifikacije
 
 | Kriterij | 1 | 2 | 3 | 4 | 5 |
 |---|---:|---:|--:|--:|--:|
-| P1.1 – Declared Assumptions & Dependencies | | | 1 |   | 1  |
-| P1.2 – Explicit Constraint & Scope Boundaries | | |   | 1 | 1  |
-| P1.3 – Requirement/Task-Level Dependency & Risk Traceability | | |   |  1 | 1 |
-| P1.4 – Dependency Verification & Failure-Mode Handling | | |   | 2 |   |
-| P2.1 – Functional and User Requirement Coverage | | |   |   | 2 |
-| P2.2 – Exceptional Behavior & Scope Definition | | |  1 | 1 |   |
-| P2.3 – Technical, Operational & Quality Constraints | | | 1 | 1  |   |
-| P2.4 – Dependency & Delivery Planning | | |   | 2 |   |
-| P2.5 – Specification Completeness Management | | |   | 2 |   |
+| P1.1 – Declared Assumptions & Dependencies | | | 1 | 1  | 1  |
+| P1.2 – Explicit Constraint & Scope Boundaries | | |   | 1 | 2 |
+| P1.3 – Requirement/Task-Level Dependency & Risk Traceability | | |   |  2 | 1 |
+| P1.4 – Dependency Verification & Failure-Mode Handling | | |   | 2 | 1 |
+| P2.1 – Functional and User Requirement Coverage | | |   | 1 | 2 |
+| P2.2 – Exceptional Behavior & Scope Definition | | |  1 | 2 |   |
+| P2.3 – Technical, Operational & Quality Constraints | | | 1 | 2 |   |
+| P2.4 – Dependency & Delivery Planning | | |   | 3 |   |
+| P2.5 – Specification Completeness Management | | |   | 2 |  1 |
 
 ## 4. ISSUES
 
